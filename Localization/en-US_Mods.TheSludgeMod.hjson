@@ -492,6 +492,7 @@ Items: {
 	ZincArmorHead: {
 		DisplayName: Zinc Helmet
 		Tooltip: ""
+		SetBonus: 2 defense
 	}
 
 	ZincArmorLegs: {
@@ -507,6 +508,7 @@ Items: {
 	NickelArmorHead: {
 		DisplayName: Nickel Helmet
 		Tooltip: ""
+		SetBonus: 3 defense
 	}
 
 	NickelArmorLegs: {
@@ -537,6 +539,7 @@ Items: {
 	IridiumArmorHead: {
 		DisplayName: Iridium Helmet
 		Tooltip: ""
+		SetBonus: 5 defense
 	}
 
 	IridiumArmorLegs: {
@@ -802,6 +805,7 @@ Items: {
 			10% increased melee speed
 			'''
 		DisplayName: Uranium Greathelm
+		SetBonus: 15% increased melee damage
 	}
 
 	UraniumCowlHead: {
@@ -811,6 +815,7 @@ Items: {
 			12% increased ranged critical strike chance
 			'''
 		DisplayName: Uranium Cowl
+		SetBonus: 15% reduced mana costs
 	}
 
 	UraniumBreastplateBody: {
@@ -829,6 +834,7 @@ Items: {
 			12% increased ranged damage
 			12% increased ranged critical strike chance
 			'''
+		SetBonus: 25% chance to save ammo
 	}
 
 	UraniumLeggingsLegs: {
@@ -873,6 +879,7 @@ Items: {
 			15% increased magic damage
 			15% increased magic critical strike chance
 			'''
+		SetBonus: 20% reduced mana costs
 	}
 
 	OsmiumHelmHead: {
@@ -883,6 +890,7 @@ Items: {
 			15% increased ranged damage
 			15% increased ranged critical strike chance
 			'''
+		SetBonus: 25% chance to save ammo
 	}
 
 	OsmiumLeggingsLegs: {
@@ -903,6 +911,7 @@ Items: {
 			15% increased melee damage
 			15% increased melee speed
 			'''
+		SetBonus: 15% increased melee critical strike chance
 	}
 
 	UraniumRepeater: {
@@ -937,6 +946,7 @@ Items: {
 			18% increased magic damage
 			18% increased magic critical strike chance
 			'''
+		SetBonus: 25% reduced mana costs
 	}
 
 	BismuthCrystalHead: {
@@ -947,6 +957,7 @@ Items: {
 			18% increased melee damage
 			18% increased melee speed
 			'''
+		SetBonus: 18% increased melee critical strike chance
 	}
 
 	BismuthHelmetHead: {
@@ -957,6 +968,7 @@ Items: {
 			18% increased ranged damage
 			18% increased ranged critical strike chance
 			'''
+		SetBonus: 15% ranged attack speed
 	}
 
 	BismuthLeggingsLegs: {

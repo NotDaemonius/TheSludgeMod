@@ -14,7 +14,7 @@ public class BloodThinnerPlayer : ModPlayer
         if (bloodThinnerEquipped) Player.PotionDelayModifier *= 2.0f;
     }
 
-    public override void GetHealLife(Item item, bool quickHeal, ref int healValue)
+    public override void GetHealLife(Item item, bool quickHeal, bool tooltip, ref int healValue)
     {
         if (bloodThinnerEquipped && item.healLife > 0) healValue *= 3;
     }

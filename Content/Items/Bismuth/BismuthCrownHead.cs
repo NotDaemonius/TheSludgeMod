@@ -9,18 +9,18 @@ namespace TheSludgeMod.Content.Items.Bismuth;
 
 public class BismuthCrownHead : ModItem
 {
-    public override void SetStaticDefaults() => ArmorIDs.Head.Sets.DrawFullHair[Item.headSlot] = true;
+    public override void SetStaticDefaults()
+    {
+        ArmorIDs.Head.Sets.DrawFullHair[Item.headSlot] = true;
+        AddArmorSet<BismuthCrownHead, BismuthBreastplateBody, BismuthLeggingsLegs>();
+    }
 
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 18;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 18;
         Item.value = Item.sellPrice(gold: 6);
         Item.rare = ItemRarityID.LightRed;
         Item.defense = 5;
     }
-
-    public override bool IsArmorSet(Item head, Item body, Item legs)/* tModPorter Note: Removed. Armor sets are now declarative, use AddArmorSet */ => body.type == ModContent.ItemType<BismuthBreastplateBody>() && legs.type == ModContent.ItemType<BismuthLeggingsLegs>();
 
     public override void UpdateEquip(Player player)
     {
@@ -31,7 +31,6 @@ public class BismuthCrownHead : ModItem
 
     public override void UpdateArmorSet(Player player, ArmorSetBonus armorSetBonus)
     {
-        player.setBonus = "Set bonus: 25% reduced mana costs";
         player.manaCost = 0.75f;
     }
 
