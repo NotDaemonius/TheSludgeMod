@@ -524,6 +524,7 @@ Items: {
 	AluminiumArmorHead: {
 		DisplayName: Aluminium Helmet
 		Tooltip: ""
+		SetBonus: Mods.TheSludgeMod.Items.AluminiumArmorHead.SetBonus
 	}
 
 	AluminiumArmorLegs: {
