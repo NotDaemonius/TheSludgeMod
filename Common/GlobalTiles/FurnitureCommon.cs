@@ -256,7 +256,6 @@ namespace TheSludgeMod.Common.GlobalTiles
                 if (left == player.chestX && top == player.chestY && player.chest >= 0)
                 {
                     player.chest = -1;
-                    Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                     SoundEngine.PlaySound(SoundID.MenuClose);
                 }
                 else
@@ -285,7 +284,6 @@ namespace TheSludgeMod.Common.GlobalTiles
                         player.chestY = top;
                         SoundEngine.PlaySound(player.chest < 0 ? SoundID.MenuOpen : SoundID.MenuOpen);
                     }
-                    Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                 }
             }
             return true;
@@ -456,7 +454,6 @@ namespace TheSludgeMod.Common.GlobalTiles
                     if (left == player.chestX && top == player.chestY && player.chest != -1)
                     {
                         player.chest = -1;
-                        Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                         SoundEngine.PlaySound(SoundID.MenuClose);
                     }
                     else
@@ -477,7 +474,6 @@ namespace TheSludgeMod.Common.GlobalTiles
                         if (dresserChestID == player.chest)
                         {
                             player.chest = -1;
-                            Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                             SoundEngine.PlaySound(SoundID.MenuClose);
                         }
                         else if (dresserChestID != player.chest && player.chest == -1)
@@ -498,7 +494,6 @@ namespace TheSludgeMod.Common.GlobalTiles
                             player.chestX = left;
                             player.chestY = top;
                         }
-                        Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                         return true;
                     }
                 }
@@ -507,7 +502,6 @@ namespace TheSludgeMod.Common.GlobalTiles
             {
                 Main.playerInventory = false;
                 player.chest = -1;
-                Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                 Main.interactedDresserTopLeftX = Player.tileTargetX;
                 Main.interactedDresserTopLeftY = Player.tileTargetY;
                 Main.OpenClothesWindow();
@@ -670,7 +664,6 @@ namespace TheSludgeMod.Common.GlobalTiles
                 if (left == player.chestX && top == player.chestY && player.chest >= 0)
                 {
                     player.chest = -1;
-                    Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                     SoundEngine.PlaySound(SoundID.MenuClose);
                 }
                 else
@@ -715,7 +708,6 @@ namespace TheSludgeMod.Common.GlobalTiles
                             SoundEngine.PlaySound(player.chest < 0 ? SoundID.MenuOpen : SoundID.MenuTick);
                         }
 
-                        Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                         return true;
                     }
                 }
@@ -991,8 +983,8 @@ namespace TheSludgeMod.Common.GlobalTiles
                 TileObjectData.newTile.DrawYOffset = offsetAmt;
             TileObjectData.newTile.Origin = new Point16(0, 1);
             TileObjectData.newTile.CoordinateHeights = new int[] { 16, 18 };
-            TileObjectData.newTile.HookCheckIfCanPlace = new PlacementHook(new Func<int, int, int, int, int, int, int>(Chest.FindEmptyChest), -1, 0, true);
-            TileObjectData.newTile.HookPostPlaceMyPlayer = new PlacementHook(new Func<int, int, int, int, int, int, int>(Chest.AfterPlacement_Hook), -1, 0, false);
+            TileObjectData.newTile.HookCheckIfCanPlace = new PlacementHook(Chest.FindEmptyChest, -1, 0, true);
+            TileObjectData.newTile.HookPostPlaceMyPlayer = new PlacementHook(Chest.AfterPlacement_Hook, -1, 0, false);
             TileObjectData.newTile.AnchorInvalidTiles = new int[] { TileID.MagicalIceBlock };
             TileObjectData.newTile.StyleHorizontal = true;
             TileObjectData.newTile.LavaDeath = false;
@@ -1146,8 +1138,8 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
             TileObjectData.newTile.Origin = new Point16(1, 1);
             TileObjectData.newTile.CoordinateHeights = new int[] { 16, 16 };
-            TileObjectData.newTile.HookCheckIfCanPlace = new PlacementHook(new Func<int, int, int, int, int, int, int>(Chest.FindEmptyChest), -1, 0, true);
-            TileObjectData.newTile.HookPostPlaceMyPlayer = new PlacementHook(new Func<int, int, int, int, int, int, int>(Chest.AfterPlacement_Hook), -1, 0, false);
+            TileObjectData.newTile.HookCheckIfCanPlace = new PlacementHook(Chest.FindEmptyChest, -1, 0, true);
+            TileObjectData.newTile.HookPostPlaceMyPlayer = new PlacementHook(Chest.AfterPlacement_Hook, -1, 0, false);
             TileObjectData.newTile.AnchorInvalidTiles = new int[] { 127 };
             TileObjectData.newTile.StyleHorizontal = true;
             TileObjectData.newTile.LavaDeath = false;
@@ -1282,9 +1274,10 @@ namespace TheSludgeMod.Common.GlobalTiles
             Main.tileFrameImportant[mt.Type] = true;
             Main.tileLavaDeath[mt.Type] = !lavaImmune;
             Main.tileWaterDeath[mt.Type] = false;
-            TileID.Sets.CountsAsWaterForCrafting[mt.Type] = water;
-            TileID.Sets.CountsAsLavaForCrafting[mt.Type] = lava;
-            TileID.Sets.CountsAsHoneyForCrafting[mt.Type] = honey;
+            TileID.Sets.CountsAsLiquidSourceForCrafting[mt.Type] ??= new bool[LiquidID.Count];
+            TileID.Sets.CountsAsLiquidSourceForCrafting[mt.Type][LiquidID.Water] = water;
+            TileID.Sets.CountsAsLiquidSourceForCrafting[mt.Type][LiquidID.Lava] = lava;
+            TileID.Sets.CountsAsLiquidSourceForCrafting[mt.Type][LiquidID.Honey] = honey;
             TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
             TileObjectData.newTile.LavaDeath = !lavaImmune;
             TileObjectData.newTile.LavaPlacement = lavaImmune ? LiquidPlacement.Allowed : LiquidPlacement.NotAllowed;
