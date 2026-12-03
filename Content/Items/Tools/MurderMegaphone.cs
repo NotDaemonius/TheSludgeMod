@@ -27,7 +27,7 @@ public class MurderMegaphone : ModItem
     public override void AddRecipes()
     {
         Recipe recipe = CreateRecipe();
-        recipe.AddRecipeGroup(RecipeGroups.AnyTombstone, 1);
+        recipe.AddRecipeGroup(Common.Systems.RecipeGroups.AnyTombstone, 1);
         recipe.AddTile(TileID.Anvils);
         recipe.Register();
     }

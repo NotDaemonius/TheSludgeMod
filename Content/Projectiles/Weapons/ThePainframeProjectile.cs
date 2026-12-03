@@ -442,7 +442,7 @@ namespace TheSludgeMod.Content.Projectiles.Weapons
 
         public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
         {
-            Vector2 playerArmPosition = Main.GetPlayerArmPosition(Projectile)/* tModPorter Note: Removed. Use Player.GetArmPosition instead */;
+            Vector2 playerArmPosition = Main.player[Projectile.owner].GetArmPosition();/* tModPorter Note: Removed. Use Player.GetArmPosition instead */;
             playerArmPosition.Y -= Main.player[Projectile.owner].gfxOffY;
             Rectangle? chainSourceRectangle = null;
             float chainHeightAdjustment = 0f;

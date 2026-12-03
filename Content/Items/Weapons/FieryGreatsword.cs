@@ -44,8 +44,8 @@ public class FieryGreatsword : ModItem
 
         for (int i = 0; i < 4; i++)
         {
-            float alongBlade = Main.rand.NextFloat(-Item.height/* tModPorter Note: Removed. No longer used. */ / 2f, Item.height/* tModPorter Note: Removed. No longer used. */ / 2f);
-            float acrossBlade = Main.rand.NextFloat(-Item.width/* tModPorter Note: Removed. No longer used. */ / 2f, Item.width/* tModPorter Note: Removed. No longer used. */ / 2f);
+            float alongBlade = Main.rand.NextFloat(-hitbox.Height / 2f, hitbox.Height / 2f);
+            float acrossBlade = Main.rand.NextFloat(-hitbox.Width / 2f, hitbox.Width / 2f);
             Vector2 spawnPos = center + bladeDir * alongBlade + perpDir * acrossBlade;
             Dust dust = Dust.NewDustDirect(spawnPos, 0, 0, DustID.Torch);
             float speed = 2.5f;
