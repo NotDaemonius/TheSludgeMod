@@ -23,8 +23,8 @@ public class MudCavesToJungleGrassFix : ModSystem
 
     private void MudCToJungleGrass(GenerationProgress progress, GameConfiguration config)
     {
-        int minX = GenVars.dungeonSide == -1 ? GenVars.dungeonLocation + 400 : 0;
-        int maxX = GenVars.dungeonSide == -1 ? Main.maxTilesX : GenVars.dungeonLocation - 400;
+        int minX = GenVars.CurrentDungeonGenVars.dungeonSide == -1 ? GenVars.CurrentDungeonGenVars.dungeonLocation + 400 : 0;
+        int maxX = GenVars.CurrentDungeonGenVars.dungeonSide == -1 ? Main.maxTilesX : GenVars.CurrentDungeonGenVars.dungeonLocation - 400;
 
 
         for (int i = minX; i < maxX; i++)

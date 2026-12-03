@@ -23,8 +23,8 @@ public class MushroomBiomeGeneration : ModSystem
     {
         double worldScale = Main.maxTilesX / 4200.0;
 
-        int beachEdgeX = GenVars.dungeonSide == -1 ? GenVars.leftBeachEnd : GenVars.rightBeachStart;
-        int startPos = (GenVars.dungeonLocation + beachEdgeX) / 2;
+        int beachEdgeX = GenVars.CurrentDungeonGenVars.dungeonSide == -1 ? GenVars.leftBeachEnd : GenVars.rightBeachStart;
+        int startPos = (GenVars.CurrentDungeonGenVars.dungeonLocation + beachEdgeX) / 2;
 
         int topY = (int)(Main.worldSurface * 0.35);
         Point surfacePos = new Point(startPos, topY);

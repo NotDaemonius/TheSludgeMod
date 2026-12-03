@@ -29,9 +29,9 @@ public class PreventEvilFromSpawningPastDungeon : ModSystem
     {
         _originalBeachAvoidance = GenVars.evilBiomeBeachAvoidance;
 
-        int dungeonDistanceFromEdge = GenVars.dungeonSide == -1
-            ? GenVars.dungeonLocation
-            : Main.maxTilesX - GenVars.dungeonLocation;
+        int dungeonDistanceFromEdge = GenVars.CurrentDungeonGenVars.dungeonSide == -1
+            ? GenVars.CurrentDungeonGenVars.dungeonLocation
+            : Main.maxTilesX - GenVars.CurrentDungeonGenVars.dungeonLocation;
 
         int newAvoidance = dungeonDistanceFromEdge + 150;
         int maxSafeAvoidance = Main.maxTilesX / 3;

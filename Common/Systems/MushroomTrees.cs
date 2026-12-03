@@ -59,8 +59,8 @@ public class MushroomTrees : ModSystem
 
     private void GenerateMushroomTrees(GenerationProgress progress, GameConfiguration config)
     {
-        int minX = GenVars.dungeonSide == 1 ? GenVars.dungeonLocation : 10;
-        int maxX = GenVars.dungeonSide == 1 ? Main.maxTilesX - 10 : GenVars.dungeonLocation;
+        int minX = GenVars.CurrentDungeonGenVars.dungeonSide == 1 ? GenVars.CurrentDungeonGenVars.dungeonLocation : 10;
+        int maxX = GenVars.CurrentDungeonGenVars.dungeonSide == 1 ? Main.maxTilesX - 10 : GenVars.CurrentDungeonGenVars.dungeonLocation;
 
         int trees_placed = 0;
         int topY = (int)(Main.worldSurface * 0.35);

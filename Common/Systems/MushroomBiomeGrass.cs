@@ -24,8 +24,8 @@ public class MushroomBiomeGrass : ModSystem
 
     private void GenerateMushroomBiomeGrass(GenerationProgress progress, GameConfiguration config)
     {
-        int minX = GenVars.dungeonSide == 1 ? GenVars.dungeonLocation : 0;
-        int maxX = GenVars.dungeonSide == 1 ? Main.maxTilesX : GenVars.dungeonLocation;
+        int minX = GenVars.CurrentDungeonGenVars.dungeonSide == 1 ? GenVars.CurrentDungeonGenVars.dungeonLocation : 0;
+        int maxX = GenVars.CurrentDungeonGenVars.dungeonSide == 1 ? Main.maxTilesX : GenVars.CurrentDungeonGenVars.dungeonLocation;
 
         for (int i = minX; i < maxX; i++)
         {
@@ -43,8 +43,8 @@ public class MushroomBiomeGrass : ModSystem
 
     private void GenerateMushroomBiomeGrass2(GenerationProgress progress, GameConfiguration config)
     {
-        int minX = GenVars.dungeonSide == 1 ? GenVars.dungeonLocation - 400 : 0;
-        int maxX = GenVars.dungeonSide == 1 ? Main.maxTilesX : GenVars.dungeonLocation + 400;
+        int minX = GenVars.CurrentDungeonGenVars.dungeonSide == 1 ? GenVars.CurrentDungeonGenVars.dungeonLocation - 400 : 0;
+        int maxX = GenVars.CurrentDungeonGenVars.dungeonSide == 1 ? Main.maxTilesX : GenVars.CurrentDungeonGenVars.dungeonLocation + 400;
 
         for (int i = minX; i < maxX; i++)
         {

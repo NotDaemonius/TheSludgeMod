@@ -91,7 +91,7 @@ public class GeneralDetour : ModSystem
 
             if (item.type == 0 || item.stack == 0)
             {
-                item.TurnToAir(false);
+                item.TurnToAir();
                 continue;
             }
 
