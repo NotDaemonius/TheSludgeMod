@@ -18,7 +18,7 @@ public class MushroomGrass : ModTile
         Main.tileMerge[Type][TileID.Grass] = true;
         Main.tileMerge[Type][TileID.Mud] = true;
 
-        TileID.Sets.Grass[Type] = true;
+        TileID.Sets.GrassSpecial[Type] = true;
         TileID.Sets.Conversion.Grass[Type] = true;
 
         //Grass framing (<3 terraria devs)
@@ -52,18 +52,9 @@ public class MushroomGrass : ModTile
             }
         }
 
-        /*
         if (WorldGen.genRand.NextBool(10) && !up.HasTile && !up2.HasTile && !(up.LiquidAmount > 0 && up2.LiquidAmount > 0) && !tile.LeftSlope && !tile.RightSlope && !tile.IsHalfBlock)
         {
-            GrowMyShroom(i, j);
+            //GrowMyShroom(i, j);
         }
-        */
     }
-
-    private static bool HasLava(int i, int y) =>
-    Main.tile[i, y].LiquidAmount > 0 && Main.tile[i, y].LiquidType == LiquidID.Lava;
-
-    private static readonly short[] CapFrameXValues = { 4, 64, 124 };
-
-
 }

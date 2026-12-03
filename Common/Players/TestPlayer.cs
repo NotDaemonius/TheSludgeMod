@@ -9,7 +9,7 @@ public class TestPlayer : ModPlayer
 {
     public override void OnConsumeMana(Item item, int manaConsumed)
     {
-        GrowMyShroom((int) (Player.Center.X / 16), (int) (Player.Center.Y / 16));
+        //GrowMyShroom((int) (Player.Center.X / 16), (int) (Player.Center.Y / 16));
     }
 
     private List<List<int>> stalkGrowShit = new List<List<int>>
