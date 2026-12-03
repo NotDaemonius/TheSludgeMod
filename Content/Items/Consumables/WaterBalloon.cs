@@ -33,7 +33,7 @@ public class WaterBalloon : ModItem
     {
         Recipe recipe = CreateRecipe(20);
         recipe.AddIngredient(ModContent.ItemType<Plastic>(), 1);
-        recipe.AddCondition(Condition.NearWater);
+        recipe.AddLiquidNearby(LiquidID.Water);
         recipe.Register();
     }
 }

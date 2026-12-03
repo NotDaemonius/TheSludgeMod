@@ -30,6 +30,6 @@ public class BoxOfChocolates : ModItem
                 break;
         }
 
-        player.QuickSpawnItem(Item.GetSource_FromThis(), chosenItem.type);
+        player.QuickSpawnItem(player.GetSource_OpenItem(Type), chosenItem.type);
     }
 }

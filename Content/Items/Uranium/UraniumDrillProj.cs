@@ -7,7 +7,6 @@ namespace TheSludgeMod.Content.Items.Uranium;
 
 public class UraniumDrillProj : ModProjectile
 {
-    public override void SetStaticDefaults() => ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY/* tModPorter Note: Removed. AI() should use master.RotatedRelativePoint(master.MountedCenter + ...) to position held projectiles */[Type] = true;
 
     public override void SetDefaults()
     {

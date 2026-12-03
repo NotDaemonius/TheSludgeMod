@@ -26,7 +26,7 @@ public class SoulofSpite : ModItem
         Item.maxStack = Item.CommonMaxStack;
     }
 
-    public override void PostUpdate(WorldItem item) => Lighting.AddLight(Item.Center, Color.WhiteSmoke.ToVector3() * 0.55f * Main.essScale);
+    public override void PostUpdate(WorldItem item) => Lighting.AddLight(item.Center, Color.WhiteSmoke.ToVector3() * 0.55f * Main.essScale);
 
     public override Color? GetAlpha(Color lightColor) => new Color(255, 0, 0, 50);
 }
