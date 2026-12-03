@@ -19,7 +19,7 @@ namespace TheSludgeMod.Content.Projectiles.Weapons
             Projectile.light = 0f;
         }
 
-        public override bool PreDraw(ref Color lightColor) => false;
+        public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */ => false;
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -28,7 +28,7 @@ namespace TheSludgeMod.Content.Projectiles.Weapons
             owner.Heal(Main.rand.Next(1, 3));
         }
 
-        public override void PostDraw(Color lightColor)
+        public override void PostDraw(Player player, Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
         {
             GlowTexture ??= ModContent.Request<Texture2D>("TheSludgeMod/Content/Projectiles/Weapons/LifeSickleProjGlowmask");
             Texture2D texture = GlowTexture.Value;

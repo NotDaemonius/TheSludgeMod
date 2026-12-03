@@ -15,8 +15,8 @@ public class CthulhuEyeStaff : ModItem
         Item.damage = 15;
         Item.DamageType = DamageClass.Summon;
         Item.mana = 10;
-        Item.width = 38;
-        Item.height = 38;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 38;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 38;
         Item.useTime = 36;
         Item.useAnimation = 36;
         Item.useStyle = ItemUseStyleID.Swing;

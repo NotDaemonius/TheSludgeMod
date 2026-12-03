@@ -24,7 +24,7 @@ public class NeuralShardProj : ModProjectile
     public override void SetStaticDefaults()
     {
         Main.projFrames[Projectile.type] = 1;
-        ProjectileID.Sets.MinionTargettingFeature[Projectile.type] = true;
+        ProjectileID.Sets.MinionTargetingFeature[Projectile.type] = true;
         ProjectileID.Sets.MinionSacrificable[Projectile.type] = true;
         ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
     }

@@ -1,4 +1,5 @@
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,16 +11,16 @@ public class IridiumArmorHead : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 18;
-        Item.height = 18;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 18;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 18;
         Item.value = Item.sellPrice(silver: 60);
         Item.rare = ItemRarityID.White;
         Item.defense = 6;
     }
 
-    public override bool IsArmorSet(Item head, Item body, Item legs) => body.type == ModContent.ItemType<IridiumArmorBody>() && legs.type == ModContent.ItemType<IridiumArmorLegs>();
+    public override bool IsArmorSet(Item head, Item body, Item legs)/* tModPorter Note: Removed. Armor sets are now declarative, use AddArmorSet */ => body.type == ModContent.ItemType<IridiumArmorBody>() && legs.type == ModContent.ItemType<IridiumArmorLegs>();
 
-    public override void UpdateArmorSet(Player player)
+    public override void UpdateArmorSet(Player player, ArmorSetBonus armorSetBonus)
     {
         player.setBonus = "Set bonus: 5 defense";
         player.statDefense += 5;

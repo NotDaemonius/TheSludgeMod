@@ -10,8 +10,8 @@ public class BismuthPickaxe : ModItem
     {
         Item.damage = 30;
         Item.DamageType = DamageClass.Melee;
-        Item.width = 42;
-        Item.height = 42;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 7;
         Item.useAnimation = 23;
         Item.useStyle = ItemUseStyleID.Swing;

@@ -10,8 +10,8 @@ public class NickelAxe : ModItem
     {
         Item.damage = 6;
         Item.DamageType = DamageClass.Melee;
-        Item.width = 40;
-        Item.height = 40;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useTime = 19;
         Item.useAnimation = 27;
         Item.useStyle = ItemUseStyleID.Swing;

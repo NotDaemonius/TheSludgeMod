@@ -11,8 +11,8 @@ public class ScoutingPotion : ModItem
 
     public override void SetDefaults()
     {
-        Item.width = 32;
-        Item.height = 32;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.useStyle = ItemUseStyleID.DrinkLiquid;
         Item.useAnimation = 15;
         Item.useTime = 15;

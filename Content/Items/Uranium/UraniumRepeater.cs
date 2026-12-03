@@ -10,8 +10,8 @@ public class UraniumRepeater : ModItem
     {
         Item.damage = 38;
         Item.DamageType = DamageClass.Ranged;
-        Item.width = 42;
-        Item.height = 42;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 21;
         Item.useAnimation = 21;
         Item.useStyle = ItemUseStyleID.Shoot;

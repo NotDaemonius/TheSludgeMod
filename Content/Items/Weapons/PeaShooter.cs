@@ -11,8 +11,8 @@ public class PeaShooter : ModItem
     {
         Item.damage = 45;
         Item.DamageType = DamageClass.Ranged;
-        Item.width = 40;
-        Item.height = 20;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 20;
         Item.useTime = 5;
         Item.useAnimation = 5;
         Item.useStyle = ItemUseStyleID.Shoot;

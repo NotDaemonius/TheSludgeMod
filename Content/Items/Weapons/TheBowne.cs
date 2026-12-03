@@ -11,8 +11,8 @@ public class TheBowne : ModItem
     {
         Item.damage = 22;
         Item.DamageType = DamageClass.Ranged;
-        Item.width = 42;
-        Item.height = 42;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 25;
         Item.useAnimation = 25;
         Item.useStyle = ItemUseStyleID.Shoot;

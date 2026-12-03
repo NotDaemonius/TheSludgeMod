@@ -14,8 +14,8 @@ public class VeneratedTreads : ModItem
 
     public override void SetDefaults()
     {
-        Item.width = 22;
-        Item.height = 22;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 22;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 22;
         Item.value = Item.sellPrice(gold: 15);
         Item.rare = ItemRarityID.Yellow;
         Item.accessory = true;

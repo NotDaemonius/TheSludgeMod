@@ -35,7 +35,7 @@ public class RoseQuartzSapling : ModTile
         DustType = DustID.GlowingMushroom;
     }
 
-    public override void RandomUpdate(int i, int j)
+    public override void RandomUpdate(int i, int j, bool underground)
     {
         bool isPlayerNear = WorldGen.PlayerLOS(i, j);
         bool success = WorldGen.AttemptToGrowTreeFromSapling(i, j, false);

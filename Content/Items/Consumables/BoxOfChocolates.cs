@@ -10,8 +10,8 @@ public class BoxOfChocolates : ModItem
 
     public override void SetDefaults()
     {
-        Item.width = 26;
-        Item.height = 28;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 26;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 28;
 
         Item.rare = ItemRarityID.Orange;
         Item.maxStack = Item.CommonMaxStack;

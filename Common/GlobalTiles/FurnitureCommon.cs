@@ -256,7 +256,7 @@ namespace TheSludgeMod.Common.GlobalTiles
                 if (left == player.chestX && top == player.chestY && player.chest >= 0)
                 {
                     player.chest = -1;
-                    Recipe.FindRecipes();
+                    Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                     SoundEngine.PlaySound(SoundID.MenuClose);
                 }
                 else
@@ -280,12 +280,12 @@ namespace TheSludgeMod.Common.GlobalTiles
                     {
                         player.chest = chest;
                         Main.playerInventory = true;
-                        Main.recBigList = false;
+                        Main.PipsUseGrid = false;
                         player.chestX = left;
                         player.chestY = top;
                         SoundEngine.PlaySound(player.chest < 0 ? SoundID.MenuOpen : SoundID.MenuOpen);
                     }
-                    Recipe.FindRecipes();
+                    Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                 }
             }
             return true;
@@ -456,7 +456,7 @@ namespace TheSludgeMod.Common.GlobalTiles
                     if (left == player.chestX && top == player.chestY && player.chest != -1)
                     {
                         player.chest = -1;
-                        Recipe.FindRecipes();
+                        Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                         SoundEngine.PlaySound(SoundID.MenuClose);
                     }
                     else
@@ -477,14 +477,14 @@ namespace TheSludgeMod.Common.GlobalTiles
                         if (dresserChestID == player.chest)
                         {
                             player.chest = -1;
-                            Recipe.FindRecipes();
+                            Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                             SoundEngine.PlaySound(SoundID.MenuClose);
                         }
                         else if (dresserChestID != player.chest && player.chest == -1)
                         {
                             player.chest = dresserChestID;
                             Main.playerInventory = true;
-                            Main.recBigList = false;
+                            Main.PipsUseGrid = false;
                             SoundEngine.PlaySound(SoundID.MenuOpen);
                             player.chestX = left;
                             player.chestY = top;
@@ -493,12 +493,12 @@ namespace TheSludgeMod.Common.GlobalTiles
                         {
                             player.chest = dresserChestID;
                             Main.playerInventory = true;
-                            Main.recBigList = false;
+                            Main.PipsUseGrid = false;
                             SoundEngine.PlaySound(SoundID.MenuTick);
                             player.chestX = left;
                             player.chestY = top;
                         }
-                        Recipe.FindRecipes();
+                        Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                         return true;
                     }
                 }
@@ -507,7 +507,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             {
                 Main.playerInventory = false;
                 player.chest = -1;
-                Recipe.FindRecipes();
+                Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                 Main.interactedDresserTopLeftX = Player.tileTargetX;
                 Main.interactedDresserTopLeftY = Player.tileTargetY;
                 Main.OpenClothesWindow();
@@ -670,7 +670,7 @@ namespace TheSludgeMod.Common.GlobalTiles
                 if (left == player.chestX && top == player.chestY && player.chest >= 0)
                 {
                     player.chest = -1;
-                    Recipe.FindRecipes();
+                    Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                     SoundEngine.PlaySound(SoundID.MenuClose);
                 }
                 else
@@ -709,13 +709,13 @@ namespace TheSludgeMod.Common.GlobalTiles
                         {
                             player.chest = chest;
                             Main.playerInventory = true;
-                            Main.recBigList = false;
+                            Main.PipsUseGrid = false;
                             player.chestX = left;
                             player.chestY = top;
                             SoundEngine.PlaySound(player.chest < 0 ? SoundID.MenuOpen : SoundID.MenuTick);
                         }
 
-                        Recipe.FindRecipes();
+                        Recipe.FindRecipes()/* tModPorter Note: Removed. No longer used. */;
                         return true;
                     }
                 }
@@ -804,7 +804,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.addAlternate(1);
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+            TileID.Sets.RoomNeeds.CountsAsTable[mt.Type] = true;
             mt.AddMapEntry(new Color(144, 148, 144), Language.GetText("ItemName.Bathtub"));
         }
 
@@ -817,7 +817,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             Main.tileWaterDeath[mt.Type] = false;
             TileID.Sets.HasOutlines[mt.Type] = true;
             TileID.Sets.CanBeSleptIn[mt.Type] = true;
-            TileID.Sets.InteractibleByNPCs[mt.Type] = true;
+            TileID.Sets.InteractableByNPCs[mt.Type] = true;
             TileID.Sets.IsValidSpawnPoint[mt.Type] = true;
             TileID.Sets.DisableSmartCursor[mt.Type] = true;
             TileObjectData.newTile.Width = 4;
@@ -838,7 +838,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.addAlternate(1);
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
+            TileID.Sets.RoomNeeds.CountsAsChair[mt.Type] = true;
             mt.AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.Bed"));
             mt.AdjTiles = new int[] { TileID.Beds };
         }
@@ -861,7 +861,7 @@ namespace TheSludgeMod.Common.GlobalTiles
 
             if (autoBookcase)
             {
-                mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+                TileID.Sets.RoomNeeds.CountsAsTable[mt.Type] = true;
                 mt.AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.Bookcase"));
                 mt.AdjTiles = new int[] { TileID.Bookcases };
             }
@@ -883,7 +883,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.StyleLineSkip = 2;
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
+            TileID.Sets.RoomNeeds.CountsAsTorch[mt.Type] = true;
             mt.AddMapEntry(new Color(253, 221, 3), Language.GetText("ItemName.Candelabra"));
             mt.AdjTiles = new int[] { TileID.Candelabras };
         }
@@ -906,7 +906,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.StyleLineSkip = 2;
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
+            TileID.Sets.RoomNeeds.CountsAsTorch[mt.Type] = true;
             if (autoMapEntry)
                 mt.AddMapEntry(new Color(253, 221, 3), Language.GetText("ItemName.Candle"));
 
@@ -938,7 +938,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.addAlternate(1);
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
+            TileID.Sets.RoomNeeds.CountsAsChair[mt.Type] = true;
             mt.AddMapEntry(new Color(191, 142, 111), Language.GetText("MapObject.Chair"));
             mt.AdjTiles = new int[] { TileID.Chairs };
         }
@@ -953,7 +953,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             Main.tileLavaDeath[mt.Type] = !lavaImmune;
             Main.tileWaterDeath[mt.Type] = false;
             TileID.Sets.MultiTileSway[mt.Type] = true;
-            TileID.Sets.IsAMechanism[mt.Type] = true;
+            TileID.Sets.Wiring.IsAMechanism[mt.Type] = true;
             TileObjectData.newTile.Width = 3;
             TileObjectData.newTile.Height = 3;
             TileObjectData.newTile.CoordinateHeights = new int[] { 16, 16, 16 };
@@ -968,7 +968,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.StyleLineSkip = 2;
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
+            TileID.Sets.RoomNeeds.CountsAsTorch[mt.Type] = true;
             mt.AddMapEntry(new Color(235, 166, 135), Language.GetText("MapObject.Chandelier"));
             mt.AdjTiles = new int[] { TileID.Chandeliers };
         }
@@ -1065,7 +1065,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.addAlternate(0);
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
+            TileID.Sets.RoomNeeds.CountsAsDoor[mt.Type] = true;
             mt.AddMapEntry(new Color(119, 105, 79), Language.GetText("MapObject.Door"));
             mt.AdjTiles = new int[] { TileID.ClosedDoor };
         }
@@ -1124,7 +1124,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileID.Sets.HasOutlines[mt.Type] = true;
             TileID.Sets.DisableSmartCursor[mt.Type] = true;
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
+            TileID.Sets.RoomNeeds.CountsAsDoor[mt.Type] = true;
             mt.AddMapEntry(new Color(119, 105, 79), Language.GetText("MapObject.Door"));
             mt.AdjTiles = new int[] { TileID.OpenDoor };
         }
@@ -1154,7 +1154,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+            TileID.Sets.RoomNeeds.CountsAsTable[mt.Type] = true;
             mt.AdjTiles = new int[] { TileID.Dressers };
         }
 
@@ -1173,7 +1173,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.StyleLineSkip = 2;
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
+            TileID.Sets.RoomNeeds.CountsAsTorch[mt.Type] = true;
             mt.AddMapEntry(new Color(253, 221, 3), Language.GetText("MapObject.FloorLamp"));
             mt.AdjTiles = new int[] { TileID.Lamps };
         }
@@ -1199,7 +1199,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.addAlternate(0);
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
+            TileID.Sets.RoomNeeds.CountsAsTorch[mt.Type] = true;
             if (autoMapEntry)
                 mt.AddMapEntry(new Color(251, 235, 127), Language.GetText("MapObject.Lantern"));
 
@@ -1222,7 +1222,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.LavaPlacement = lavaImmune ? LiquidPlacement.Allowed : LiquidPlacement.NotAllowed;
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+            TileID.Sets.RoomNeeds.CountsAsTable[mt.Type] = true;
             mt.AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.Piano"));
         }
 
@@ -1250,7 +1250,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.LavaPlacement = lavaImmune ? LiquidPlacement.Allowed : LiquidPlacement.NotAllowed;
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
+            TileID.Sets.RoomNeeds.CountsAsDoor[mt.Type] = true;
             mt.AddMapEntry(new Color(191, 142, 111));
             mt.AdjTiles = new int[] { TileID.Platforms };
         }
@@ -1282,9 +1282,9 @@ namespace TheSludgeMod.Common.GlobalTiles
             Main.tileFrameImportant[mt.Type] = true;
             Main.tileLavaDeath[mt.Type] = !lavaImmune;
             Main.tileWaterDeath[mt.Type] = false;
-            TileID.Sets.CountsAsWaterSource[mt.Type] = water;
-            TileID.Sets.CountsAsLavaSource[mt.Type] = lava;
-            TileID.Sets.CountsAsHoneySource[mt.Type] = honey;
+            TileID.Sets.CountsAsWaterForCrafting[mt.Type] = water;
+            TileID.Sets.CountsAsLavaForCrafting[mt.Type] = lava;
+            TileID.Sets.CountsAsHoneyForCrafting[mt.Type] = honey;
             TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
             TileObjectData.newTile.LavaDeath = !lavaImmune;
             TileObjectData.newTile.LavaPlacement = lavaImmune ? LiquidPlacement.Allowed : LiquidPlacement.NotAllowed;
@@ -1310,7 +1310,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.LavaPlacement = lavaImmune ? LiquidPlacement.Allowed : LiquidPlacement.NotAllowed;
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsChair);
+            TileID.Sets.RoomNeeds.CountsAsChair[mt.Type] = true;
             mt.AddMapEntry(new Color(191, 142, 111), bench ? Language.GetText("ItemName.Bench") : Language.GetText("ItemName.Sofa"));
         }
 
@@ -1331,7 +1331,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.LavaPlacement = lavaImmune ? LiquidPlacement.Allowed : LiquidPlacement.NotAllowed;
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+            TileID.Sets.RoomNeeds.CountsAsTable[mt.Type] = true;
             mt.AddMapEntry(new Color(191, 142, 111), Language.GetText("MapObject.Table"));
             mt.AdjTiles = new int[] { TileID.Tables };
         }
@@ -1348,7 +1348,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             Main.tileWaterDeath[mt.Type] = !waterImmune;
             Main.tileLavaDeath[mt.Type] = !lavaImmune;
             TileID.Sets.DisableSmartCursor[mt.Type] = true;
-            TileID.Sets.Torch[mt.Type] = true;
+            TileID.Sets.Torches[mt.Type] = true;
             TileID.Sets.FramesOnKillWall[mt.Type] = true;
             TileObjectData.newTile.CopyFrom(TileObjectData.StyleTorch);
             TileObjectData.newTile.WaterDeath = !waterImmune;
@@ -1381,7 +1381,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.addAlternate(0);
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
+            TileID.Sets.RoomNeeds.CountsAsTorch[mt.Type] = true;
             mt.AddMapEntry(new Color(253, 221, 3), Language.GetText("ItemName.Torch"));
             mt.AdjTiles = new int[] { TileID.Torches };
         }
@@ -1417,7 +1417,7 @@ namespace TheSludgeMod.Common.GlobalTiles
             TileObjectData.newTile.LavaPlacement = lavaImmune ? LiquidPlacement.Allowed : LiquidPlacement.NotAllowed;
             TileObjectData.addTile(mt.Type);
 
-            mt.AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable);
+            TileID.Sets.RoomNeeds.CountsAsTable[mt.Type] = true;
             mt.AddMapEntry(new Color(191, 142, 111), Language.GetText("ItemName.WorkBench"));
             mt.AdjTiles = new int[] { TileID.WorkBenches };
         }

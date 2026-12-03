@@ -54,7 +54,7 @@ public class UraniumBidentProj : ModProjectile
         Projectile.Center = owner.MountedCenter + direction * MathHelper.Lerp(0f, MaxReach, progress);
     }
 
-    public override bool PreDraw(ref Color lightColor)
+    public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
     {
         Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
         bool facingLeft = Projectile.direction == -1;

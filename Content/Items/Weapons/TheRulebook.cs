@@ -11,8 +11,8 @@ public class TheRulebook : ModItem
     {
         Item.damage = 95;
         Item.DamageType = DamageClass.Magic;
-        Item.width = 28;
-        Item.height = 28;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 28;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 28;
         Item.useTime = 25;
         Item.useAnimation = 25;
         Item.useStyle = ItemUseStyleID.Shoot;

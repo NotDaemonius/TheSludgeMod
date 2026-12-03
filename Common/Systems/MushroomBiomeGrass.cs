@@ -12,7 +12,7 @@ namespace TheSludgeMod.Common.Systems;
 
 public class MushroomBiomeGrass : ModSystem
 {
-    public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
+    public override void ModifyWorldGenTasks(List<GenPass> tasks)
     {
         int idx = tasks.FindIndex(pass => pass.Name == "Jungle");
         if (idx != -1)

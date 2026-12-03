@@ -9,8 +9,8 @@ public class RoarMegaphone : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 32;
-        Item.height = 32;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.useTime = 120;
         Item.useAnimation = 120;
         Item.useStyle = ItemUseStyleID.HoldUp;

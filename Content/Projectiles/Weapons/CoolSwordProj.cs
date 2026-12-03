@@ -117,7 +117,7 @@ public class CoolSwordProj : ModProjectile
         }
     }
 
-    public override bool PreDraw(ref Color lightColor)
+    public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
     {
         Texture2D tex = ModContent.Request<Texture2D>("TheSludgeMod/Content/Projectiles/Weapons/CoolSwordProj", ReLogic.Content.AssetRequestMode.ImmediateLoad).Value;
         Vector2 origin = tex.Size() / 2f;

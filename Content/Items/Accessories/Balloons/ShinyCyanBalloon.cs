@@ -10,8 +10,8 @@ public class ShinyCyanBalloon : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 18;
-        Item.height = 32;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 18;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.accessory = true;
         Item.rare = ItemRarityID.Blue;
         Item.value = Item.buyPrice(gold: 1, silver: 50);

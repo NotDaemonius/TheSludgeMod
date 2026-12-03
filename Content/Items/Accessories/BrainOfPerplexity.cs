@@ -9,8 +9,8 @@ public class BrainOfPerplexity : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 28;
-        Item.height = 30;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 28;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 30;
         Item.value = Item.sellPrice(gold: 5);
         Item.rare = ItemRarityID.Expert;
         Item.accessory = true;

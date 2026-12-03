@@ -10,8 +10,8 @@ public class ZincAxe : ModItem
     {
         Item.damage = 4;
         Item.DamageType = DamageClass.Melee;
-        Item.width = 40;
-        Item.height = 40;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useTime = 20;
         Item.useAnimation = 28;
         Item.useStyle = ItemUseStyleID.Swing;

@@ -28,7 +28,7 @@ public class RecipeGroups : ModSystem
             ItemID.RichGravestone5
         );
 
-        RecipeGroup.RegisterGroup(AnyTombstone, tombstoneGroup);
+        RecipeGroup.RegisterGroup(AnyTombstone, tombstoneGroup)/* tModPorter Note: Removed. Replace this and "new RecipeGroup()" with RecipeGroup.Register */;
 
         RecipeGroup balloonGroup = new RecipeGroup(
             () => $"{Lang.misc[37].Value} Shiny Balloon",
@@ -49,7 +49,7 @@ public class RecipeGroups : ModSystem
             ModContent.ItemType<ShinyYellowBalloon>()
         );
 
-        RecipeGroup.RegisterGroup(AnyShinyBalloon, balloonGroup);
+        RecipeGroup.RegisterGroup(AnyShinyBalloon, balloonGroup)/* tModPorter Note: Removed. Replace this and "new RecipeGroup()" with RecipeGroup.Register */;
 
         int ironBarGroupID = RecipeGroup.recipeGroupIDs["IronBar"];
         RecipeGroup.recipeGroups[ironBarGroupID].ValidItems.Add(ModContent.ItemType<NickelBar>());

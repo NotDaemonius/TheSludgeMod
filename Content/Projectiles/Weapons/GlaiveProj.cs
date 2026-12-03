@@ -34,7 +34,7 @@ public class GlaiveProj : ModProjectile
         Projectile.tileCollide = false;
     }
 
-    public override bool PreDraw(ref Color lightColor)
+    public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
     {
         Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
         Vector2 origin = texture.Size() / 2f;

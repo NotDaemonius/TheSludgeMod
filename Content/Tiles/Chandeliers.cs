@@ -34,8 +34,8 @@ public class Chandeliers : ModTile
         Main.tileLavaDeath[Type] = true;
         Main.tileLighted[Type] = true;
         TileID.Sets.MultiTileSway[Type] = true;
-        TileID.Sets.IsAMechanism[Type] = true;
-        AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTorch);
+        TileID.Sets.Wiring.IsAMechanism[Type] = true;
+        TileID.Sets.RoomNeeds.CountsAsTorch[Type] = true;
         TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
         TileObjectData.newTile.Origin = new Point16(1, 0);
         TileObjectData.newTile.AnchorTop = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide, 1, 1);

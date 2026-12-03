@@ -18,8 +18,8 @@ public class Laserstorm : ModItem
         Item.DamageType = DamageClass.Magic;
         Item.mana = 2;
         Item.crit = 12;
-        Item.width = 62;
-        Item.height = 62;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 62;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 62;
         Item.useTime = 4;
         Item.useAnimation = 4;
         Item.useStyle = ItemUseStyleID.Shoot;

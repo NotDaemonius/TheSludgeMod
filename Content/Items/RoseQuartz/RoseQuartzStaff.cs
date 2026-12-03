@@ -16,8 +16,8 @@ public class RoseQuartzStaff : ModItem
         Item.damage = 18;
         Item.useAnimation = 34;
         Item.useTime = 34;
-        Item.width = 40;
-        Item.height = 40;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.shoot = ModContent.ProjectileType<RoseQuartz_Bolt>();
         Item.shootSpeed = 7.5f;
         Item.knockBack = 4f;

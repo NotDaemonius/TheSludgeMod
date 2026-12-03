@@ -16,8 +16,8 @@ public class NickelBar : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPlaceableTile(ModContent.TileType<NickelBarTile>());
-		Item.width = 20;
-		Item.height = 20;
+		Item.width/* tModPorter Note: Removed. No longer used. */ = 20;
+		Item.height/* tModPorter Note: Removed. No longer used. */ = 20;
 		Item.value = Item.buyPrice(silver: 6);
 		Item.rare = ItemRarityID.White;
 		Item.material = true;

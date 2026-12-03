@@ -26,7 +26,7 @@ public class VitalizingTooltip : GlobalItem
     {
         if (item.prefix == ModContent.PrefixType<Vitalizing>())
         {
-            var line = new TooltipLine(Mod, "PrefixMaxLife", "+20 max life") {IsModifier = true};
+            var line = new TooltipLine(Mod, "PrefixMaxLife", "+20 max life") {IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true};
             int researchIndex = tooltips.FindIndex(t => t.Name == "JourneyResearch");
             if (researchIndex != -1) tooltips.Insert(researchIndex, line);
             else tooltips.Add(line);

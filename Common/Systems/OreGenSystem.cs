@@ -14,7 +14,7 @@ namespace TheSludgeMod.Common.Systems;
 
 public class OreGenSystem : ModSystem
 {
-    public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
+    public override void ModifyWorldGenTasks(List<GenPass> tasks)
     {
         int idx = tasks.FindIndex(pass => pass.Name == "Shinies");
         if (idx != -1) tasks.Insert(idx + 1, new PassLegacy("Generate Alternate Ores", GenerateAlternateOres));

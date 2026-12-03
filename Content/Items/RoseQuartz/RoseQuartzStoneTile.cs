@@ -42,7 +42,7 @@ public class ExampleOreSystem : ModSystem
         BlessedWithExampleOreMessage = Mod.GetLocalization($"WorldGen.{nameof(BlessedWithExampleOreMessage)}");
     }
 
-    public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
+    public override void ModifyWorldGenTasks(List<GenPass> tasks)
     {
         int ShiniesIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Shinies"));
         if (ShiniesIndex != -1) tasks.Insert(ShiniesIndex + 1, new ExampleOrePass("Example Mod Ores", 237.4298f));

@@ -11,8 +11,8 @@ public class Glaive : ModItem
 	public override void SetDefaults()
 	{
 		Item.damage = 93;
-		Item.width = 32;
-		Item.height = 32;
+		Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
+		Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
 		Item.useTime = 10;
 		Item.useAnimation = 10;
 		Item.crit = 16;

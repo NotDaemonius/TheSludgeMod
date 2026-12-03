@@ -7,7 +7,7 @@ namespace TheSludgeMod.Content.Items.Bismuth;
 
 public class BismuthDrillProj : ModProjectile
 {
-    public override void SetStaticDefaults() => ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY[Type] = true;
+    public override void SetStaticDefaults() => ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY/* tModPorter Note: Removed. AI() should use master.RotatedRelativePoint(master.MountedCenter + ...) to position held projectiles */[Type] = true;
 
     public override void SetDefaults()
     {

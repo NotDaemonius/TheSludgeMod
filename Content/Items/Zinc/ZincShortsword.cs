@@ -10,8 +10,8 @@ public class ZincShortsword : ModItem
     {
         Item.damage = 7;
         Item.DamageType = DamageClass.MeleeNoSpeed;
-        Item.width = 42;
-        Item.height = 42;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 12;
         Item.useAnimation = 12;
         Item.useStyle = ItemUseStyleID.Rapier;

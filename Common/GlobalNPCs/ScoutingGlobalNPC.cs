@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheSludgeMod.Content.Buffs;
@@ -19,9 +20,9 @@ public class ScoutingGlobalNPC : GlobalNPC
         NPCID.SkeletonMerchant
     };
 
-    public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
+    public override void EditSpawnPool(IDictionary<int, float> pool, NPC.Spawner spawner)
     {
-        if (spawnInfo.Player.HasBuff(ModContent.BuffType<ScoutingBuff>()))
+        if (spawner.Player.HasBuff(ModContent.BuffType<ScoutingBuff>()))
         {
             foreach (int npcID in BoundTownNPCs)
             {

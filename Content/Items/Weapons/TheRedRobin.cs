@@ -10,8 +10,8 @@ public class TheRedRobin : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 62;
-        Item.height = 32;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 62;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.scale = 0.75f;
         Item.rare = ItemRarityID.Green;
         Item.useTime = 45;

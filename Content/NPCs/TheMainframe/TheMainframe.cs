@@ -171,7 +171,7 @@ namespace TheSludgeMod.Content.NPCs.TheMainframe
             NPC.HitSound = SoundID.NPCHit4;
             NPC.DeathSound = SoundID.NPCDeath1;
 
-            NPC.SpawnWithHigherTime(30);
+            NPC.SpawnWithHigherTime(30)/* tModPorter Note: Removed. No longer used. */;
 
             if (!Main.dedServ) Music = MusicLoader.GetMusicSlot(Mod, "Assets/Music/TheMainframeTheme");
         }
@@ -189,7 +189,7 @@ namespace TheSludgeMod.Content.NPCs.TheMainframe
             npcLoot.Add(ItemDropRule.MasterModeDropOnAllPlayers(ModContent.ItemType<NeuralCrystal>(), 4));
         }
 
-        public override void BossLoot(ref int potionType)
+        public override void BossLoot(ref int potionType, ref int potionStack, ref int heartStack)
         {
             potionType = ItemID.GreaterHealingPotion;
         }
@@ -232,7 +232,7 @@ namespace TheSludgeMod.Content.NPCs.TheMainframe
 
         public override bool CanHitPlayer(Player target, ref int cooldownSlot)
         {
-            cooldownSlot = ImmunityCooldownID.Bosses;
+            cooldownSlot = ImmunityCooldownID.BossNoCheese;
             return true;
         }
 

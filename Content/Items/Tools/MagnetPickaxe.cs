@@ -10,8 +10,8 @@ public class MagnetPickaxe : ModItem
     {
         Item.damage = 4;
         Item.DamageType = DamageClass.Melee;
-        Item.width = 40;
-        Item.height = 40;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useTime = 10;
         Item.useAnimation = 10;
         Item.useStyle = ItemUseStyleID.Swing;
@@ -27,9 +27,9 @@ public class MagnetPickaxe : ModItem
 
     public override void HoldItem(Player player)
     {
-        foreach (Item item in Main.ActiveItems)
+        foreach (WorldItem item in Main.ActiveItems)
         {
-            if (item.noGrabDelay == 0 && item.playerIndexTheItemIsReservedFor == player.whoAmI && (player.Center - item.Center).Length() < 400)
+            if (item.grabDelayTime/* tModPorter Suggestion: Also consider checking/setting grabDelayPlayer */ == 0 && item.playerIndexTheItemIsReservedFor == player.whoAmI && (player.Center - item.Center).Length() < 400)
             {
                 item.beingGrabbed = true;
 

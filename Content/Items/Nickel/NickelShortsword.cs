@@ -10,8 +10,8 @@ public class NickelShortsword : ModItem
     {
         Item.damage = 9;
         Item.DamageType = DamageClass.MeleeNoSpeed;
-        Item.width = 42;
-        Item.height = 42;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 11;
         Item.useAnimation = 11;
         Item.useStyle = ItemUseStyleID.Rapier;

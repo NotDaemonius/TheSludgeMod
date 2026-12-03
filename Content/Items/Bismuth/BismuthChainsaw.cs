@@ -11,8 +11,8 @@ public class BismuthChainsaw : ModItem
     {
         Item.damage = 35;
         Item.DamageType = DamageClass.MeleeNoSpeed;
-        Item.width = 32;
-        Item.height = 12;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 12;
         Item.useTime = 4;
         Item.useAnimation = 14;
         Item.useStyle = ItemUseStyleID.Shoot;

@@ -16,8 +16,8 @@ public class UraniumBar : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPlaceableTile(ModContent.TileType<UraniumBarTile>());
-		Item.width = 20;
-		Item.height = 20;
+		Item.width/* tModPorter Note: Removed. No longer used. */ = 20;
+		Item.height/* tModPorter Note: Removed. No longer used. */ = 20;
 		Item.value = Item.buyPrice(silver: 33);
 		Item.rare = ItemRarityID.Orange;
 		Item.material = true;

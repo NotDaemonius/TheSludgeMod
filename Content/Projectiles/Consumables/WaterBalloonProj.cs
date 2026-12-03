@@ -48,7 +48,7 @@ public class WaterBalloonProj : ModProjectile
         Projectile.ai[1] = Main.rand.NextFloat(0.6f, 1f);
     }
 
-    public override bool PreDraw(ref Color lightColor)
+    public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
     {
         Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
         Vector2 origin = texture.Size() / 2f;
@@ -61,7 +61,7 @@ public class WaterBalloonProj : ModProjectile
         return false;
     }
 
-    public override void Kill(int timeLeft)
+    public override void OnKill(int timeLeft)
     {
         SoundEngine.PlaySound(SoundID.Splash, Projectile.position);
         SoundEngine.PlaySound(SoundID.NPCDeath63, Projectile.position);

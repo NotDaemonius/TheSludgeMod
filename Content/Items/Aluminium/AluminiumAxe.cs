@@ -10,8 +10,8 @@ public class AluminiumAxe : ModItem
     {
         Item.damage = 7;
         Item.DamageType = DamageClass.Melee;
-        Item.width = 40;
-        Item.height = 40;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useTime = 18;
         Item.useAnimation = 26;
         Item.useStyle = ItemUseStyleID.Swing;

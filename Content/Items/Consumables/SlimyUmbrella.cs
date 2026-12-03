@@ -11,8 +11,8 @@ public class SlimyUmbrella : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 30;
-        Item.height = 30;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 30;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 30;
         Item.maxStack = Item.CommonMaxStack;
         Item.consumable = false;
         Item.useAnimation = 45;

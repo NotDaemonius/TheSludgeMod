@@ -15,7 +15,7 @@ public class PreventEvilFromSpawningPastDungeon : ModSystem
 {
     private int _originalBeachAvoidance;
 
-    public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
+    public override void ModifyWorldGenTasks(List<GenPass> tasks)
     {
         int corruptionIndex = tasks.FindIndex(pass => pass.Name == "Corruption");
         if (corruptionIndex != -1)

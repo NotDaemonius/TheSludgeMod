@@ -19,7 +19,7 @@ public class BlueStickyNoteTile : ModTile
         TileID.Sets.FramesOnKillWall[Type] = true;
         TileID.Sets.AvoidedByNPCs[Type] = true;
         TileID.Sets.TileInteractRead[Type] = true;
-        TileID.Sets.InteractibleByNPCs[Type] = true;
+        TileID.Sets.InteractableByNPCs[Type] = true;
         VanillaFallbackOnModDeletion = TileID.Signs;
         TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
         TileObjectData.newTile.AnchorBottom = AnchorData.Empty;

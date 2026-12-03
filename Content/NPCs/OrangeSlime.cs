@@ -98,11 +98,11 @@ public class OrangeSlime : ModNPC
 
     public override void ModifyNPCLoot(NPCLoot npcLoot) => npcLoot.Add(ItemDropRule.Common(ItemID.Gel, 1, 15, 25));
 
-    public override float SpawnChance(NPCSpawnInfo spawnInfo)
+    public override float SpawnChance(NPC.Spawner spawner)
     {
-        int tileY = (int)(spawnInfo.Player.position.Y / 16f);
+        int tileY = (int)(spawner.Player.position.Y / 16f);
         bool nearHell = tileY >= Main.UnderworldLayer - HellBorderTiles && tileY < Main.UnderworldLayer;
-        bool notInHell = !spawnInfo.Player.ZoneUnderworldHeight;
+        bool notInHell = !spawner.Player.ZoneUnderworldHeight;
         return (nearHell && notInHell) ? 0.05f : 0f;
     }
 }

@@ -177,10 +177,10 @@ public class Stalker : ModNPC
         npcLoot.Add(ItemDropRule.Common(ItemID.PigPetItem, 1500));
     }
 
-    public override float SpawnChance(NPCSpawnInfo spawnInfo)
+    public override float SpawnChance(NPC.Spawner spawner)
     {
-        bool boob = spawnInfo.SpawnTileY - 8 * 16 < spawnInfo.Player.Center.Y;
-        return spawnInfo.Player.ZoneCorrupt && boob ? 0.5f : 0f;
+        bool boob = spawner.SpawnTileY - 8 * 16 < spawner.Player.Center.Y;
+        return spawner.Player.ZoneCorrupt && boob ? 0.5f : 0f;
     }
 
     public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)

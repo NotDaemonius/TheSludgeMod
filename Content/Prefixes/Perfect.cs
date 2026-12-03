@@ -24,14 +24,14 @@ public class PerfectTooltip : GlobalItem
     {
         _cachedTooltipLines = new List<TooltipLine>
         {
-            new TooltipLine(Mod, "PerfixMaxLife",      "+10 max life")          { IsModifier = true },
-            new TooltipLine(Mod, "PrefixMaxMana",      "+10 max mana")          { IsModifier = true },
-            new TooltipLine(Mod, "PrefixDamage",       "+1% damage")            { IsModifier = true },
-            new TooltipLine(Mod, "PrefixMeleeSpeed",   "+1% melee speed")       { IsModifier = true },
-            new TooltipLine(Mod, "PrefixCritChance",   "+1% crit chance")       { IsModifier = true },
-            new TooltipLine(Mod, "PrefixMoveSpeed",    "+1% movement speed")    { IsModifier = true },
-            new TooltipLine(Mod, "PrefixDefense",      "+1 defense")            { IsModifier = true },
-            new TooltipLine(Mod, "PrefixArmorPen",     "+2 armor penetration")  { IsModifier = true },
+            new TooltipLine(Mod, "PerfixMaxLife",      "+10 max life")          { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
+            new TooltipLine(Mod, "PrefixMaxMana",      "+10 max mana")          { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
+            new TooltipLine(Mod, "PrefixDamage",       "+1% damage")            { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
+            new TooltipLine(Mod, "PrefixMeleeSpeed",   "+1% melee speed")       { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
+            new TooltipLine(Mod, "PrefixCritChance",   "+1% crit chance")       { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
+            new TooltipLine(Mod, "PrefixMoveSpeed",    "+1% movement speed")    { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
+            new TooltipLine(Mod, "PrefixDefense",      "+1 defense")            { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
+            new TooltipLine(Mod, "PrefixArmorPen",     "+2 armor penetration")  { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
         };
     }
 

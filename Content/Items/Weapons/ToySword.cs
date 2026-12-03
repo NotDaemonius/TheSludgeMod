@@ -14,8 +14,8 @@ public class ToySword : ModItem
     {
         Item.damage = 22;
         Item.DamageType = DamageClass.Melee;
-        Item.width = 42;
-        Item.height = 42;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 16;
         Item.useAnimation = 16;
         Item.useStyle = ItemUseStyleID.Swing;

@@ -10,8 +10,8 @@ public class Headlamp : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 32;
-        Item.height = 32;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.accessory = true;
         Item.vanity = true;
         Item.value = Item.sellPrice(gold: 1);

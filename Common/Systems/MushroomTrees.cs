@@ -50,7 +50,7 @@ public class MushroomTrees : ModSystem
         new List<int> { 2, 8, 9, 11, 12, 17, 18, 20, 23, 24 },
     };
 
-    public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
+    public override void ModifyWorldGenTasks(List<GenPass> tasks)
     {
         int idx = tasks.FindIndex(pass => pass.Name == "Moss Grass");
         if (idx != -1)

@@ -8,8 +8,8 @@ public class SolunarChronowarper : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 40;
-        Item.height = 40;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useAnimation = 8;
         Item.useTime = 8;
         Item.rare = ItemRarityID.Cyan;

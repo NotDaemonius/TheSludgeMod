@@ -23,7 +23,7 @@ public class GungnirBullet : ModProjectile
         Projectile.tileCollide = true;
     }
 
-    public override bool PreDraw(ref Color lightColor)
+    public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
     {
         Texture2D texture = Terraria.GameContent.TextureAssets.Item[ItemID.Gungnir].Value;
         float rotation = Projectile.rotation + MathHelper.ToRadians(-45f);

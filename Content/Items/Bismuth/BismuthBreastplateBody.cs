@@ -10,8 +10,8 @@ public class BismuthBreastplateBody : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 18;
-        Item.height = 18;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 18;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 18;
         Item.value = Item.sellPrice(gold: 4, silver: 80);
         Item.rare = ItemRarityID.LightRed;
         Item.defense = 17;

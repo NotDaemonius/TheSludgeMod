@@ -13,8 +13,8 @@ public class MagicalFlute : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 40;
-        Item.height = 40;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useStyle = ItemUseStyleID.Shoot;
         Item.useTime = 11;
         Item.useAnimation = 11;

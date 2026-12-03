@@ -16,8 +16,8 @@ public class OsmiumBar : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPlaceableTile(ModContent.TileType<OsmiumBarTile>());
-		Item.width = 20;
-		Item.height = 20;
+		Item.width/* tModPorter Note: Removed. No longer used. */ = 20;
+		Item.height/* tModPorter Note: Removed. No longer used. */ = 20;
 		Item.value = Item.buyPrice(silver: 45);
 		Item.rare = ItemRarityID.Orange;
 		Item.material = true;

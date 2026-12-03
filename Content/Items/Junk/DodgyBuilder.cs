@@ -9,8 +9,8 @@ public class DodgyBuilder : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 20;
-        Item.height = 20;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 20;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 20;
         Item.rare = ItemRarityID.Gray;
         Item.maxStack = 1;
     }

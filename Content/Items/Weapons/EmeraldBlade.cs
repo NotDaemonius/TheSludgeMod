@@ -8,8 +8,8 @@ public class EmeraldBlade : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 38;
-        Item.height = 38;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 38;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 38;
         Item.useStyle = ItemUseStyleID.Swing;
         Item.useTime = 32;
         Item.useAnimation = 32;

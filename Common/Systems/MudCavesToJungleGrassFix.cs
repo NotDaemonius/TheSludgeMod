@@ -11,7 +11,7 @@ namespace TheSludgeMod.Common.Systems;
 
 public class MudCavesToJungleGrassFix : ModSystem
 {
-    public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight)
+    public override void ModifyWorldGenTasks(List<GenPass> tasks)
     {
         int idx = tasks.FindIndex(pass => pass.Name == "Mud Caves To Grass");
         if (idx != -1)

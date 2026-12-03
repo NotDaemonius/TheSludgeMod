@@ -19,8 +19,8 @@ public class SoulofSpite : ModItem
 
     public override void SetDefaults()
     {
-        Item.width = 18;
-        Item.height = 18;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 18;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 18;
 
         Item.rare = ItemRarityID.Pink;
         Item.value = 8000;
@@ -28,7 +28,7 @@ public class SoulofSpite : ModItem
         Item.maxStack = Item.CommonMaxStack;
     }
 
-    public override void PostUpdate() => Lighting.AddLight(Item.Center, Color.WhiteSmoke.ToVector3() * 0.55f * Main.essScale);
+    public override void PostUpdate(WorldItem item) => Lighting.AddLight(Item.Center, Color.WhiteSmoke.ToVector3() * 0.55f * Main.essScale);
 
     public override Color? GetAlpha(Color lightColor) => new Color(255, 0, 0, 50);
 }

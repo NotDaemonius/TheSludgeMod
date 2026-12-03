@@ -42,9 +42,9 @@ public class FrostflamingMaceProj : ModProjectile
 
     public override void OnHitPlayer(Player target, Player.HurtInfo info) => target.AddBuff(BuffID.Frostburn, 180);
 
-    public override bool PreDrawExtras() => false;
+    public override bool PreDrawExtras(Player player)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */ => false;
 
-    public override bool PreDraw(ref Color lightColor)
+    public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
     {
         DrawChain(lightColor);
         DrawHead(lightColor);

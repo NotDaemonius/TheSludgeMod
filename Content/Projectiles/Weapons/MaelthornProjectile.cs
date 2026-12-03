@@ -45,7 +45,7 @@ namespace TheSludgeMod.Content.Projectiles.Weapons
 		{
 			ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;
 			ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-			ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY[Type] = true;
+			ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY/* tModPorter Note: Removed. AI() should use master.RotatedRelativePoint(master.MountedCenter + ...) to position held projectiles */[Type] = true;
 		}
 
 		public override void SetDefaults() 
@@ -407,9 +407,9 @@ namespace TheSludgeMod.Content.Projectiles.Weapons
 			else if (CurrentAIState == AIState.Dropping) modifiers.Knockback *= 0.5f;
 		}
 
-		public override bool PreDraw(ref Color lightColor) 
+		public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */ 
 		{
-			Vector2 playerArmPosition = Main.GetPlayerArmPosition(Projectile);
+			Vector2 playerArmPosition = Main.GetPlayerArmPosition(Projectile)/* tModPorter Note: Removed. Use Player.GetArmPosition instead */;
 			playerArmPosition.Y -= Main.player[Projectile.owner].gfxOffY;
 			Rectangle? chainSourceRectangle = null;
 			float chainHeightAdjustment = 0f;

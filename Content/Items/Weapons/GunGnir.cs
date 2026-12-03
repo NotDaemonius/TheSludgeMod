@@ -13,8 +13,8 @@ public class GunGnir : ModItem
     {
         Item.damage = 118;
         Item.DamageType = DamageClass.Ranged;
-        Item.width = 50;
-        Item.height = 28;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 50;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 28;
         Item.useTime = 18;
         Item.useAnimation = 18;
         Item.useStyle = ItemUseStyleID.Shoot;

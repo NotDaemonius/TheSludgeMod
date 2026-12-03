@@ -17,7 +17,7 @@ public class BossSpawnSuppressionGlobalNPC : GlobalNPC
         maxSpawns = 0;
     }
 
-    public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
+    public override void EditSpawnPool(IDictionary<int, float> pool, NPC.Spawner spawner)
     {
         if (CalamityLoaded) return;
         if (ModContent.GetInstance<ClientConfig>().DisableBossSpawnSuppression) return;

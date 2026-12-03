@@ -13,8 +13,8 @@ public class FieryGreatsword : ModItem
 
     public override void SetDefaults()
     {
-        Item.width = 80;
-        Item.height = 96;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 80;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 96;
         Item.useStyle = ItemUseStyleID.Swing;
         Item.useTime = 32;
         Item.useAnimation = 32;
@@ -46,8 +46,8 @@ public class FieryGreatsword : ModItem
 
         for (int i = 0; i < 4; i++)
         {
-            float alongBlade = Main.rand.NextFloat(-Item.height / 2f, Item.height / 2f);
-            float acrossBlade = Main.rand.NextFloat(-Item.width / 2f, Item.width / 2f);
+            float alongBlade = Main.rand.NextFloat(-Item.height/* tModPorter Note: Removed. No longer used. */ / 2f, Item.height/* tModPorter Note: Removed. No longer used. */ / 2f);
+            float acrossBlade = Main.rand.NextFloat(-Item.width/* tModPorter Note: Removed. No longer used. */ / 2f, Item.width/* tModPorter Note: Removed. No longer used. */ / 2f);
             Vector2 spawnPos = center + bladeDir * alongBlade + perpDir * acrossBlade;
             Dust dust = Dust.NewDustDirect(spawnPos, 0, 0, DustID.Torch);
             float speed = 2.5f;

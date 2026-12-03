@@ -12,8 +12,8 @@ public class AluminiumBullet : ModItem
     {
         Item.damage = 10; 
         Item.DamageType = DamageClass.Ranged;
-        Item.width = 8;
-        Item.height = 8;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 8;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 8;
         Item.maxStack = Item.CommonMaxStack;
         Item.consumable = true;
         Item.knockBack = 4f;

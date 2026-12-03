@@ -11,8 +11,8 @@ public class Deodorant : ModItem
 
     public override void SetDefaults()
     {
-        Item.width = 16;
-        Item.height = 32;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 16;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.useStyle = ItemUseStyleID.DrinkLiquid;
         Item.useAnimation = 17;
         Item.useTime = 17;

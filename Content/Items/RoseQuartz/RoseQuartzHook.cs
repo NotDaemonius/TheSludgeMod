@@ -59,7 +59,7 @@ public class RoseQuartzHookProjectile : ModProjectile
 
     public override void GrapplePullSpeed(Player player, ref float speed) => speed = 10f;
 
-    public override bool PreDrawExtras()
+    public override bool PreDrawExtras(Player player)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
     {
         Texture2D texture = chainTexture.Value;
         int chainSegmentHeight = texture.Height;

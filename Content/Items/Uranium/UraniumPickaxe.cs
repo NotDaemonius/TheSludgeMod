@@ -10,8 +10,8 @@ public class UraniumPickaxe : ModItem
     {
         Item.damage = 13;
         Item.DamageType = DamageClass.Melee;
-        Item.width = 40;
-        Item.height = 40;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useTime = 12;
         Item.useAnimation = 24;
         Item.useStyle = ItemUseStyleID.Swing;

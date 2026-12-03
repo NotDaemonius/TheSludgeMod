@@ -23,8 +23,8 @@ public class MainframeBossBag : ModItem
     {
         Item.maxStack = Item.CommonMaxStack;
         Item.consumable = true;
-        Item.width = 32;
-        Item.height = 32;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.rare = ItemRarityID.Expert;
         Item.expert = true;
     }

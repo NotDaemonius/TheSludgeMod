@@ -11,8 +11,8 @@ public class Scythophant : ModItem
     {
         Item.damage = 196;
         Item.DamageType = DamageClass.Melee;
-        Item.width = 64;
-        Item.height = 64;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 64;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 64;
         Item.useTime = 20;
         Item.useAnimation = 20;
         Item.useStyle = ItemUseStyleID.Shoot;

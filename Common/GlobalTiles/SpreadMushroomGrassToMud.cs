@@ -7,7 +7,7 @@ namespace TheSludgeMod.Common.GlobalTiles;
 
 public class SpreadMushroomGrassToMud : GlobalTile
 {
-    public override void RandomUpdate(int i, int j, int type)
+    public override void RandomUpdate(int i, int j, int type, bool underground)
     {
         if (type == TileID.Mud)
         {

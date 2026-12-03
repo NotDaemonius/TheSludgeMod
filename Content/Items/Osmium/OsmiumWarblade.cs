@@ -10,8 +10,8 @@ public class OsmiumWarblade : ModItem
     {
         Item.damage = 55;
         Item.DamageType = DamageClass.Melee;
-        Item.width = 42;
-        Item.height = 42;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 17;
         Item.useAnimation = 17;
         Item.useStyle = ItemUseStyleID.Swing;

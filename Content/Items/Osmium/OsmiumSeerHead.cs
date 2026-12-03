@@ -1,4 +1,5 @@
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,14 +11,14 @@ public class OsmiumSeerHead : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width = 18;
-        Item.height = 18;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 18;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 18;
         Item.value = Item.sellPrice(gold: 4, silver: 50);
         Item.rare = ItemRarityID.LightRed;
         Item.defense = 21;
     }
 
-    public override bool IsArmorSet(Item head, Item body, Item legs) => body.type == ModContent.ItemType<OsmiumBreastplateBody>() && legs.type == ModContent.ItemType<OsmiumLeggingsLegs>();
+    public override bool IsArmorSet(Item head, Item body, Item legs)/* tModPorter Note: Removed. Armor sets are now declarative, use AddArmorSet */ => body.type == ModContent.ItemType<OsmiumBreastplateBody>() && legs.type == ModContent.ItemType<OsmiumLeggingsLegs>();
 
     public override void UpdateEquip(Player player)
     {
@@ -26,7 +27,7 @@ public class OsmiumSeerHead : ModItem
         player.GetAttackSpeed(DamageClass.Melee) += 0.15f;
     }
 
-    public override void UpdateArmorSet(Player player)
+    public override void UpdateArmorSet(Player player, ArmorSetBonus armorSetBonus)
     {
         player.setBonus = "Set bonus: 15% increased melee critical strike chance";
         player.GetCritChance(DamageClass.Melee) += 0.15f;

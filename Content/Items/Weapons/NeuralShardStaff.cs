@@ -13,8 +13,8 @@ public class NeuralShardStaff : ModItem
         Item.damage = 18;
         Item.DamageType = DamageClass.Summon;
         Item.mana = 10;
-        Item.width = 32;
-        Item.height = 32;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.useTime = 36;
         Item.useAnimation = 36;
         Item.useStyle = ItemUseStyleID.Swing;

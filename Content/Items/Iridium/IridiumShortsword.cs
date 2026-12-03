@@ -10,8 +10,8 @@ public class IridiumShortsword : ModItem
     {
         Item.damage = 14;
         Item.DamageType = DamageClass.MeleeNoSpeed;
-        Item.width = 42;
-        Item.height = 42;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 9;
         Item.useAnimation = 9;
         Item.useStyle = ItemUseStyleID.Rapier;

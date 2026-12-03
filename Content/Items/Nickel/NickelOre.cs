@@ -10,8 +10,8 @@ public class NickelOre : ModItem
 
     public override void SetDefaults()
 	{
-		Item.width = 12;
-		Item.height = 12;
+		Item.width/* tModPorter Note: Removed. No longer used. */ = 12;
+		Item.height/* tModPorter Note: Removed. No longer used. */ = 12;
 		Item.DefaultToPlaceableTile(ModContent.TileType<NickelOreTile>());
 		Item.useStyle = ItemUseStyleID.Swing;
 		Item.value = Item.buyPrice(silver: 2);

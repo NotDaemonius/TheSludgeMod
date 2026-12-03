@@ -15,7 +15,7 @@ namespace TheSludgeMod.Content.Projectiles.Weapons
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 6;
-            ProjectileID.Sets.MinionTargettingFeature[Type] = true;
+            ProjectileID.Sets.MinionTargetingFeature[Type] = true;
             ProjectileID.Sets.MinionSacrificable[Type] = true;
             ProjectileID.Sets.CultistIsResistantTo[Type] = true;
         }
@@ -289,7 +289,7 @@ namespace TheSludgeMod.Content.Projectiles.Weapons
 
         public override bool OnTileCollide(Vector2 oldVelocity) => false;
 
-        public override bool PreDraw(ref Color lightColor)
+        public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
         {
             Texture2D tex = TextureAssets.Projectile[Type].Value;
             int fh = tex.Height / Main.projFrames[Type];

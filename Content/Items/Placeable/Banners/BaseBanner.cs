@@ -23,8 +23,8 @@ public abstract class BaseBanner : ModItem
     public override void SetDefaults()
     {
         Item.DefaultToPlaceableTile(BannerTileID, BannerTileStyle);
-        Item.width = 10;
-        Item.height = 24;
+        Item.width/* tModPorter Note: Removed. No longer used. */ = 10;
+        Item.height/* tModPorter Note: Removed. No longer used. */ = 24;
         Item.value = Item.sellPrice(silver: 2);
         Item.rare = ItemRarityID.Blue;
     }

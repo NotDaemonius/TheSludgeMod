@@ -11,13 +11,13 @@ public class MechanicalBrain : ModItem
     public override void SetStaticDefaults()
     {
         Item.ResearchUnlockCount = 3;
-        ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
+        ItemID.Sets.SortingPriorityMiscImportants[Type] = 12;
     }
 
     public override void SetDefaults()
 	{
-		Item.width = 16;
-		Item.height = 16;
+		Item.width/* tModPorter Note: Removed. No longer used. */ = 16;
+		Item.height/* tModPorter Note: Removed. No longer used. */ = 16;
 		Item.rare = ItemRarityID.Orange;
         Item.maxStack = 9999;
         Item.useAnimation = 30;
