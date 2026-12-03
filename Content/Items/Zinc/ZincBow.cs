@@ -10,8 +10,6 @@ public class ZincBow : ModItem
     {
         Item.damage = 7;
         Item.DamageType = DamageClass.Ranged;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 27;
         Item.useAnimation = 27;
         Item.useStyle = ItemUseStyleID.Shoot;

@@ -15,8 +15,6 @@ public class EssenceOfPurity : ModItem
 
     public override void SetDefaults()
 	{
-		Item.width/* tModPorter Note: Removed. No longer used. */ = 16;
-		Item.height/* tModPorter Note: Removed. No longer used. */ = 16;
 
 		Item.rare = ItemRarityID.Green;
         Item.value = Item.buyPrice(silver: 15);

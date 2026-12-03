@@ -14,8 +14,6 @@ namespace TheSludgeMod.Content.Items.Weapons;
 		Item.useAnimation = 45;
 		Item.useTime = 45;
 		Item.knockBack = 7f;
-		Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
-		Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
 		Item.damage = 135;
 		Item.noUseGraphic = true;
 		Item.shoot = ModContent.ProjectileType<ThePainframeProjectile>();

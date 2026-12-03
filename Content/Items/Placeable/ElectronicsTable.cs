@@ -9,8 +9,6 @@ public class ElectronicsTable : ModItem
 {
 	public override void SetDefaults()
 	{
-		Item.width/* tModPorter Note: Removed. No longer used. */ = 16;
-		Item.height/* tModPorter Note: Removed. No longer used. */ = 16;
 		Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.ElectronicsTable>());
 		Item.useStyle = ItemUseStyleID.Swing;
 		Item.value = Item.buyPrice(silver: 50);

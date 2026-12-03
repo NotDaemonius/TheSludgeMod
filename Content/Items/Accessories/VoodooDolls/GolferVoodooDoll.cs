@@ -15,8 +15,6 @@ public class GolferVoodooDoll : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 20;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 26;
         Item.accessory = true;
         Item.value = Item.buyPrice(silver: 2);
         Item.rare = ItemRarityID.Blue;

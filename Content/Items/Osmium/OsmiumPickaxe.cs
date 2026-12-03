@@ -10,8 +10,6 @@ public class OsmiumPickaxe : ModItem
     {
         Item.damage = 19;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 9;
         Item.useAnimation = 24;
         Item.useStyle = ItemUseStyleID.Swing;

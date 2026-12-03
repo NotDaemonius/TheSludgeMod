@@ -15,8 +15,6 @@ public class StarterBag : ModItem
     {
         Item.maxStack = Item.CommonMaxStack;
         Item.consumable = true;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.rare = ItemRarityID.White;
     }
 

@@ -13,8 +13,6 @@ public class Basher : ModItem
     {
         Item.damage = 45;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 60;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 60;
         Item.useTime = 20;
         Item.useAnimation = 20;
         Item.useStyle = ItemUseStyleID.Shoot;

@@ -10,8 +10,6 @@ public class AluminiumShortsword : ModItem
     {
         Item.damage = 11;
         Item.DamageType = DamageClass.MeleeNoSpeed;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 10;
         Item.useAnimation = 10;
         Item.useStyle = ItemUseStyleID.Rapier;

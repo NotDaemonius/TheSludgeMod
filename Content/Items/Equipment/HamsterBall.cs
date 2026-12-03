@@ -9,8 +9,6 @@ public class HamsterBall : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
 
         Item.rare = ItemRarityID.Orange;
         Item.value = Item.buyPrice(gold: 5);

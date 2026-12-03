@@ -9,8 +9,6 @@ public class LifeSickle : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 50;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 50;
         Item.damage = 95;
         Item.DamageType = DamageClass.Melee;
         Item.knockBack = 6.5f;

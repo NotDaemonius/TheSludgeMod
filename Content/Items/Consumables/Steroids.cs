@@ -9,8 +9,6 @@ public class Steroids : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 20;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 26;
         Item.useStyle = ItemUseStyleID.EatFood;
         Item.useAnimation = 17;
         Item.useTime = 17;

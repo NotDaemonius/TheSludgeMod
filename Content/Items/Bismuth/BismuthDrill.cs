@@ -12,8 +12,6 @@ public class BismuthDrill : ModItem
     {
         Item.damage = 30;
         Item.DamageType = DamageClass.MeleeNoSpeed;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 20;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 12;
         Item.useTime = 4;
         Item.useAnimation = 14;
         Item.useStyle = ItemUseStyleID.Shoot;

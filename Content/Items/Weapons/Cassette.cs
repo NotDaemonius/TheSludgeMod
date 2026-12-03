@@ -10,8 +10,6 @@ public class Cassette : ModItem
 	public override void SetDefaults()
 	{
 		Item.damage = 25;
-		Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
-		Item.height/* tModPorter Note: Removed. No longer used. */ = 24;
 		Item.useTime = 15;
 		Item.useAnimation = 15;
 		Item.knockBack = 8;

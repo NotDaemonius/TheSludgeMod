@@ -12,8 +12,6 @@ public class OsmiumChainsaw : ModItem
     {
         Item.damage = 32;
         Item.DamageType = DamageClass.MeleeNoSpeed;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 12;
         Item.useTime = 5;
         Item.useAnimation = 14;
         Item.useStyle = ItemUseStyleID.Shoot;

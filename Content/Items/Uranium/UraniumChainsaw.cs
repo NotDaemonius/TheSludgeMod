@@ -12,8 +12,6 @@ public class UraniumChainsaw : ModItem
     {
         Item.damage = 28;
         Item.DamageType = DamageClass.MeleeNoSpeed;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 30;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 12;
         Item.useTime = 7;
         Item.useAnimation = 14;
         Item.useStyle = ItemUseStyleID.Shoot;

@@ -11,8 +11,6 @@ public class SlimeHoardStaff : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.useTime = 36;
         Item.useAnimation = 36;
         Item.useStyle = ItemUseStyleID.Swing;

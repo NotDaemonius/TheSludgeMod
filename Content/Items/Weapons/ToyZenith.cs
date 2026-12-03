@@ -8,8 +8,6 @@ public class ToyZenith : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 56;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 56;
         Item.useStyle = ItemUseStyleID.Swing;
         Item.useTime = 10;
         Item.useAnimation = 10;

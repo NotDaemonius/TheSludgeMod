@@ -9,8 +9,6 @@ public class LeadPaint : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 28;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 28;
         Item.damage = 18;
         Item.DamageType = DamageClass.Ranged;
         Item.knockBack = 2f;

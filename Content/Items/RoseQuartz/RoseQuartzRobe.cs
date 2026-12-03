@@ -18,8 +18,6 @@ public class RoseQuartzRobe : ModItem
 
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 18;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 14;
         Item.rare = ItemRarityID.Green;
         Item.defense = 3;
     }

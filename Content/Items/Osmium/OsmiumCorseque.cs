@@ -10,8 +10,6 @@ public class OsmiumCorseque : ModItem
     {
         Item.damage = 47;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 66;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 66;
         Item.useTime = 25;
         Item.useAnimation = 25;
         Item.useStyle = ItemUseStyleID.Shoot;

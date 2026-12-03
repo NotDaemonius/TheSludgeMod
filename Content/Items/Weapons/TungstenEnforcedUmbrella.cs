@@ -11,8 +11,6 @@ public class TungstenEnforcedUmbrella : ModItem
     {
         Item.damage = 18;
         Item.DamageType = DamageClass.MeleeNoSpeed;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 44;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 44;
         Item.useTime = 13;
         Item.useAnimation = 13;
         Item.useStyle = ItemUseStyleID.Rapier;

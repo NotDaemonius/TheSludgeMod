@@ -16,8 +16,6 @@ public class BismuthBar : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPlaceableTile(ModContent.TileType<BismuthBarTile>());
-		Item.width/* tModPorter Note: Removed. No longer used. */ = 20;
-		Item.height/* tModPorter Note: Removed. No longer used. */ = 20;
 		Item.value = Item.buyPrice(silver: 57);
 		Item.rare = ItemRarityID.Orange;
 		Item.material = true;

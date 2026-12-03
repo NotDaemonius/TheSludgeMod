@@ -16,8 +16,6 @@ public class MechanicalBrain : ModItem
 
     public override void SetDefaults()
 	{
-		Item.width/* tModPorter Note: Removed. No longer used. */ = 16;
-		Item.height/* tModPorter Note: Removed. No longer used. */ = 16;
 		Item.rare = ItemRarityID.Orange;
         Item.maxStack = 9999;
         Item.useAnimation = 30;

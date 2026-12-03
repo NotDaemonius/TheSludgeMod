@@ -10,8 +10,6 @@ public class OsmiumWaraxe : ModItem
     {
         Item.damage = 42;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 54;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useTime = 9;
         Item.useAnimation = 34;
         Item.useStyle = ItemUseStyleID.Swing;

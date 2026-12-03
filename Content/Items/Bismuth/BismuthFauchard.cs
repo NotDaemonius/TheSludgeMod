@@ -10,8 +10,6 @@ public class BismuthFauchard : ModItem
     {
         Item.damage = 50;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 66;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 66;
         Item.useTime = 23;
         Item.useAnimation = 23;
         Item.useStyle = ItemUseStyleID.Shoot;

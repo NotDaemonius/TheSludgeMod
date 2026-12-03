@@ -11,8 +11,6 @@ public class AshWoodTreeWand : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 28;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 28;
         Item.damage = 13;
         Item.DamageType = DamageClass.Magic;
         Item.knockBack = 2f;

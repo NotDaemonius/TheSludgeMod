@@ -9,8 +9,6 @@ public class ExpertRoarMegaphone : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.useTime = 76;
         Item.useAnimation = 76;
         Item.useStyle = ItemUseStyleID.HoldUp;

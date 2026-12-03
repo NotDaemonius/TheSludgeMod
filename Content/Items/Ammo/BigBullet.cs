@@ -13,8 +13,6 @@ public class BigBullet : ModItem
     {
         Item.damage = 25;
         Item.DamageType = DamageClass.Ranged;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 8;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 8;
         Item.maxStack = Item.CommonMaxStack;
         Item.consumable = true;
         Item.knockBack = 1.5f;

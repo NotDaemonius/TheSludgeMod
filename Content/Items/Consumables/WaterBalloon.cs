@@ -12,8 +12,6 @@ public class WaterBalloon : ModItem
 
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 18;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 18;
         Item.maxStack = 9999;
         Item.consumable = true;
         Item.useStyle = ItemUseStyleID.Swing;

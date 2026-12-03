@@ -10,8 +10,6 @@ public class NickelBroadsword : ModItem
     {
         Item.damage = 13;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 19;
         Item.useAnimation = 19;
         Item.useStyle = ItemUseStyleID.Swing;

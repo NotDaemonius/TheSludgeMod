@@ -13,8 +13,6 @@ public class ThePurifier : ModItem
     {
         Item.damage = 66;
         Item.DamageType = DamageClass.Ranged;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 20;
         Item.useTime = 15;
         Item.useAnimation = 15;
         Item.useStyle = ItemUseStyleID.Shoot;

@@ -14,8 +14,6 @@ public class Maelthorn : ModItem
 		Item.useAnimation = 45;
 		Item.useTime = 45;
 		Item.knockBack = 5f;
-		Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
-		Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
 		Item.damage = 15;
 		Item.noUseGraphic = true;
 		Item.shoot = ModContent.ProjectileType<MaelthornProjectile>();

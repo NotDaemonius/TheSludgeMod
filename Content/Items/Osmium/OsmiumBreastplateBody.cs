@@ -10,8 +10,6 @@ public class OsmiumBreastplateBody : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 18;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 18;
         Item.value = Item.sellPrice(gold: 3, silver: 60);
         Item.rare = ItemRarityID.LightRed;
         Item.defense = 15;

@@ -11,8 +11,6 @@ public class CD : ModItem
 	{
 		Item.damage = 25;
 		Item.mana = 1;
-		Item.width/* tModPorter Note: Removed. No longer used. */ = 28;
-		Item.height/* tModPorter Note: Removed. No longer used. */ = 28;
 		Item.useTime = 15;
 		Item.useAnimation = 15;
 		Item.knockBack = 8;

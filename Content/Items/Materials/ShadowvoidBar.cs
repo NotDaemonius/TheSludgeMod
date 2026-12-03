@@ -18,8 +18,6 @@ public class ShadowvoidBar : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.ShadowvoidBar>());
-		Item.width/* tModPorter Note: Removed. No longer used. */ = 20;
-		Item.height/* tModPorter Note: Removed. No longer used. */ = 20;
 		Item.value = Item.buyPrice(gold: 15);
 		Item.rare = ModContent.RarityType<Indigo>();
 		Item.material = true;

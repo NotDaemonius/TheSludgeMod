@@ -9,8 +9,6 @@ public class GiggleMegaphone : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.useTime = 155;
         Item.useAnimation = 155;
         Item.useStyle = ItemUseStyleID.HoldUp;

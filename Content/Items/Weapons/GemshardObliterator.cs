@@ -12,8 +12,6 @@ public class GemshardObliterator : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 66;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 24;
         Item.useStyle = ItemUseStyleID.Shoot;
         Item.useTime = 6;
         Item.useAnimation = 6;

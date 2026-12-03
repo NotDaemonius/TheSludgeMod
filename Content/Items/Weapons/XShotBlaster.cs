@@ -12,8 +12,6 @@ public class XShotBlaster : ModItem
     {
         Item.damage = 13;
         Item.DamageType = DamageClass.Ranged;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 20;
         Item.useTime = 13;
         Item.useAnimation = 13;
         Item.useStyle = ItemUseStyleID.Shoot;

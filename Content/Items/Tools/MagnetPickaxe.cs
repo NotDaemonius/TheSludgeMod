@@ -10,8 +10,6 @@ public class MagnetPickaxe : ModItem
     {
         Item.damage = 4;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useTime = 10;
         Item.useAnimation = 10;
         Item.useStyle = ItemUseStyleID.Swing;

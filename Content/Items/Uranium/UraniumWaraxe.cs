@@ -10,8 +10,6 @@ public class UraniumWaraxe : ModItem
     {
         Item.damage = 38;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 58;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 48;
         Item.useTime = 11;
         Item.useAnimation = 34;
         Item.useStyle = ItemUseStyleID.Swing;

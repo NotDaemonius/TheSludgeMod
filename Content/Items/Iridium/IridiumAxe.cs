@@ -10,8 +10,6 @@ public class IridiumAxe : ModItem
     {
         Item.damage = 8;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useTime = 17;
         Item.useAnimation = 25;
         Item.useStyle = ItemUseStyleID.Swing;

@@ -11,8 +11,6 @@ public class OrbitalRadiance : ModItem
 
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 24;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 24;
         Item.accessory = true;
         Item.rare = ItemRarityID.Yellow;
         Item.value = Item.sellPrice(gold: 5);

@@ -10,8 +10,6 @@ public class NickelBow : ModItem
     {
         Item.damage = 9;
         Item.DamageType = DamageClass.Ranged;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 26;
         Item.useAnimation = 26;
         Item.useStyle = ItemUseStyleID.Shoot;

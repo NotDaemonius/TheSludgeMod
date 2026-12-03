@@ -10,8 +10,6 @@ public class AluminiumChandelier : ModItem
     public override void SetDefaults()
     {
         Item.DefaultToPlaceableTile(ModContent.TileType<Chandeliers>(), 1);
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 32;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.value = Item.buyPrice(silver: 48);
         Item.maxStack = Item.CommonMaxStack;
     }

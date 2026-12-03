@@ -10,8 +10,6 @@ public class IridiumBroadsword : ModItem
     {
         Item.damage = 16;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 16;
         Item.useAnimation = 16;
         Item.useStyle = ItemUseStyleID.Swing;

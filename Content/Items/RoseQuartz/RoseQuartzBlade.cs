@@ -8,8 +8,6 @@ public class RoseQuartzBlade : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 38;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 38;
         Item.useStyle = ItemUseStyleID.Swing;
         Item.useTime = 34;
         Item.useAnimation = 34;

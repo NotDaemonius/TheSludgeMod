@@ -13,8 +13,6 @@ public class FieryGreatsword : ModItem
 
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 80;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 96;
         Item.useStyle = ItemUseStyleID.Swing;
         Item.useTime = 32;
         Item.useAnimation = 32;

@@ -11,8 +11,6 @@ public class BouncySquareBomb : ModItem
 
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 20;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 20;
         Item.maxStack = 9999;
         Item.consumable = true;
         Item.value = Item.buyPrice(silver: 5);

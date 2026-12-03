@@ -11,8 +11,6 @@ public class TheDevilsKnifes : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 16;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 16;
         Item.rare = ItemRarityID.Orange;
         Item.useTime = 40;
         Item.useAnimation = 40;

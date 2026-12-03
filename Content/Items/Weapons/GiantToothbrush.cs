@@ -12,8 +12,6 @@ public class GiantToothbrush : ModItem
     {
         Item.damage = 26;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 66;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 66;
         Item.useTime = 27;
         Item.useAnimation = 27;
         Item.useStyle = ItemUseStyleID.Shoot;

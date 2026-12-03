@@ -10,8 +10,6 @@ public class OsmiumRepeater : ModItem
     {
         Item.damage = 41;
         Item.DamageType = DamageClass.Ranged;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 42;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 42;
         Item.useTime = 19;
         Item.useAnimation = 19;
         Item.useStyle = ItemUseStyleID.Shoot;

@@ -13,8 +13,6 @@ public class MushroomGrassSeeds : ModItem
 
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 16;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 16;
         Item.useTurn = true;
         Item.autoReuse = true;
         Item.consumable = true;

@@ -8,8 +8,6 @@ public class StarkaKitchenRules : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 64;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 64;
         Item.useStyle = ItemUseStyleID.Swing;
         Item.useTime = 36;
         Item.useAnimation = 36;

@@ -13,8 +13,6 @@ public class IceArrow : ModItem
     {
         Item.damage = 8; 
         Item.DamageType = DamageClass.Ranged;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 14;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 32;
         Item.maxStack = Item.CommonMaxStack;
         Item.consumable = true;
         Item.knockBack = 3f;

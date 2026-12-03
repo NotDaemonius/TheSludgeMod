@@ -9,8 +9,6 @@ public class GalaxyBlaster : ModItem
 {
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 56;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 26;
         Item.useStyle = ItemUseStyleID.Shoot;
         Item.useTime = 5;
         Item.useAnimation = 5;

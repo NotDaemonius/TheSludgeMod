@@ -19,8 +19,6 @@ public class ElderStaff : ModItem
 
     public override void SetDefaults()
     {
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 40;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.DamageType = DamageClass.Magic;
         Item.damage = 65;
         Item.knockBack = 3.5f;

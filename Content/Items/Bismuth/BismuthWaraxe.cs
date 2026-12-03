@@ -10,8 +10,6 @@ public class BismuthWaraxe : ModItem
     {
         Item.damage = 50;
         Item.DamageType = DamageClass.Melee;
-        Item.width/* tModPorter Note: Removed. No longer used. */ = 54;
-        Item.height/* tModPorter Note: Removed. No longer used. */ = 40;
         Item.useTime = 7;
         Item.useAnimation = 33;
         Item.useStyle = ItemUseStyleID.Swing;
