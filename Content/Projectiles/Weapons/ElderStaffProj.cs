@@ -47,7 +47,10 @@ public class ElderStaffProj : ModProjectile
 
     public override void OnKill(int timeLeft)
     {
-        SoundEngine.PlaySound(SoundID.NPCHit3);
+        if (timeLeft > 0)
+        {
+            SoundEngine.PlaySound(SoundID.NPCHit3, Projectile.Center);
+        }
 
         for (int i = 0; i < 18; i++)
         {

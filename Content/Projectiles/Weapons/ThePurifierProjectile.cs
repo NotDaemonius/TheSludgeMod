@@ -7,7 +7,7 @@ namespace TheSludgeMod.Content.Projectiles.Weapons;
 
 public class ThePurifierProjectile : ModProjectile
 {
-    float timer = 0;
+    private float timer = 0;
 
     public override void SetDefaults()
     {
@@ -26,13 +26,19 @@ public class ThePurifierProjectile : ModProjectile
     public override void AI()
     {
         timer += 1;
-        for (int i = 0; i < 3; i++)
+
+        bool isChild = Projectile.ai[0] == 1;
+        if (!isChild || Main.rand.NextFloat() < 0.7f)
         {
-            int agg = Dust.NewDust(Projectile.Center, 4, 4, DustID.Torch, Main.rand.Next(-4, 4), Main.rand.Next(-4, 4), 0, default, 2);
-            Main.dust[agg].noGravity = true;
+            float scale = isChild ? 2.0f : 2.8f;
+            int agg = Dust.NewDust(Projectile.Center, 4, 4, DustID.Torch, Main.rand.Next(-2, 2), Main.rand.Next(-2, 2), 0, default, scale);
+            if (agg >= 0 && agg < Main.maxDust)
+            {
+                Main.dust[agg].noGravity = true;
+            }
         }
 
-        if (Projectile.ai[0] == 1)
+        if (isChild)
         {
             if (timer > 10)
             {
@@ -56,9 +62,9 @@ public class ThePurifierProjectile : ModProjectile
 
     public override void OnKill(int timeLeft)
     {
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 5; i++)
         {
-            int agg = Dust.NewDust(Projectile.Center, 10, 10, DustID.Torch, Main.rand.Next(-4, 4), Main.rand.Next(-4, 4), 0, default, 2);
+            Dust.NewDust(Projectile.Center, 10, 10, DustID.Torch, Main.rand.Next(-4, 4), Main.rand.Next(-4, 4), 0, default, 2);
         }
     }
 }

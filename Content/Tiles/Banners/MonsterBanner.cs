@@ -40,7 +40,6 @@ public class MonsterBanner : ModTile
 
     public override void NearbyEffects(int i, int j, bool closer)
     {
-        if (closer) return;
         int style = Main.tile[i, j].TileFrameX / 18;
         int npc = GetBannerNPC(style);
         if (npc == -1) return;

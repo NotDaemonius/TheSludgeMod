@@ -20,13 +20,24 @@ public class ScoutingGlobalNPC : GlobalNPC
         NPCID.SkeletonMerchant
     };
 
+    public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns)
+    {
+        if (player.HasBuff(ModContent.BuffType<ScoutingBuff>()))
+        {
+            spawnRate = (int)(spawnRate * 0.75f);
+        }
+    }
+
     public override void EditSpawnPool(IDictionary<int, float> pool, NPC.Spawner spawner)
     {
         if (spawner.Player.HasBuff(ModContent.BuffType<ScoutingBuff>()))
         {
             foreach (int npcID in BoundTownNPCs)
             {
-                if (pool.ContainsKey(npcID)) pool[npcID] *= 10f;
+                if (pool.ContainsKey(npcID))
+                {
+                    pool[npcID] *= 5f;
+                }
             }
         }
     }

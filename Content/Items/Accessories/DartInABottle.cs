@@ -55,8 +55,7 @@ public class SimpleExtraJump : ExtraJump
         }
     }
 
-    private static void SpawnCloudPoof(Player player, Vector2 position) => Projectile.NewProjectile(player.GetSource_FromThis(), player.Bottom, new Vector2(0, 10), ProjectileID.PoisonDart, 21, 3, -1);
-
+    private static void SpawnCloudPoof(Player player, Vector2 position) => Projectile.NewProjectile(player.GetSource_FromThis(), player.Bottom, new Vector2(0, 10), ProjectileID.PoisonDart, 21, 3, player.whoAmI);
     public override void ShowVisuals(Player player)
     {
         int offsetY = player.height - 6;

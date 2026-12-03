@@ -1,15 +1,15 @@
-﻿using Terraria;
+﻿/*using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TheSludgeMod.Content.Projectiles.Weapons;
 
 namespace TheSludgeMod.Content.Items.Weapons;
 
-public class SilkRopeWhip : ModItem
+public class RopeWhip : ModItem
 {
     public override void SetDefaults()
     {
-        Item.DefaultToWhip(ModContent.ProjectileType<SilkRopeWhipProjectile>(), 9, 2, 4);
+        Item.DefaultToWhip(ModContent.ProjectileType<RopeWhipProjectile>(), 8, 2, 4);
         Item.reuseDelay = 14;
         Item.rare = ItemRarityID.White;
         Item.channel = true;
@@ -18,10 +18,10 @@ public class SilkRopeWhip : ModItem
     public override void AddRecipes()
     {
         Recipe recipe = CreateRecipe();
-        recipe.AddIngredient(ItemID.SilkRope, 100);
-        recipe.AddTile(TileID.Loom);
+        recipe.AddIngredient(ItemID.Rope, 100);
+        recipe.AddTile(TileID.WorkBenches);
         recipe.Register();
     }
 
     public override bool MeleePrefix() => true;
-}
+}*/

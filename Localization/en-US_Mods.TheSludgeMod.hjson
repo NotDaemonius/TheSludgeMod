@@ -54,7 +54,7 @@ Items: {
 		Tooltip: ""
 	}
 
-	GiantRoseQuartz: {
+	LargeRoseQuartz: {
 		DisplayName: Large Rose Quartz
 		Tooltip: For Capture the Gem. It drops when you die
 	}

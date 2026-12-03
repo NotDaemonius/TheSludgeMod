@@ -13,16 +13,41 @@ namespace TheSludgeMod.Common.Systems;
 public class GeneralDetour : ModSystem
 {
     private static Asset<Texture2D> _roseQuartzAsset;
-    private static int _giantRoseQuartzType;
+    private static int _largeRoseQuartzType;
 
     public override void Load()
     {
-        _roseQuartzAsset = ModContent.Request<Texture2D>("TheSludgeMod/Content/Items/RoseQuartz/GiantRoseQuartz", AssetRequestMode.AsyncLoad);
+        _roseQuartzAsset = ModContent.Request<Texture2D>("TheSludgeMod/Content/Items/RoseQuartz/LargeRoseQuartz", AssetRequestMode.AsyncLoad);
         On_Player.Update += On_Player_Update;
+        On_Player.DropItems += On_Player_DropItems;
         On_PlayerDrawLayers.DrawPlayer_36_CTG += On_PlayerDrawLayers_DrawPlayer_36_CTG;
     }
 
-    public override void PostSetupContent() => _giantRoseQuartzType = ModContent.ItemType<GiantRoseQuartz>();
+    public override void PostSetupContent() => _largeRoseQuartzType = ModContent.ItemType<LargeRoseQuartz>();
+
+    private static void On_Player_DropItems(On_Player.orig_DropItems orig, Player self, bool gemsOnly)
+    {
+        int roseQuartzType = _largeRoseQuartzType > 0 ? _largeRoseQuartzType : ModContent.ItemType<LargeRoseQuartz>();
+
+        if (roseQuartzType > 0)
+        {
+            for (int slot = 0; slot <= 58; slot++)
+            {
+                ref Item item = ref self.inventory[slot];
+                if (!item.IsAir && item.type == roseQuartzType)
+                {
+                    int index = Item.NewItem(self.GetSource_Death(), self.Hitbox, item.type, item.stack, noBroadcast: false);
+                    if (Main.netMode == NetmodeID.MultiplayerClient && index >= 0)
+                    {
+                        NetMessage.SendData(MessageID.SyncItem, -1, -1, null, index, 1f);
+                    }
+                    item.TurnToAir();
+                }
+            }
+        }
+
+        orig.Invoke(self, gemsOnly);
+    }
 
     private static void On_PlayerDrawLayers_DrawPlayer_36_CTG(On_PlayerDrawLayers.orig_DrawPlayer_36_CTG orig, ref PlayerDrawSet drawinfo)
     {
@@ -39,7 +64,7 @@ public class GeneralDetour : ModSystem
         float orbitScale = 1f - gemCount * 0.06f;
         float orbitRadius = (gemCount - 1f) * 4f;
 
-        switch ((int) gemCount)
+        switch ((int)gemCount)
         {
             case 2:
                 orbitRadius += 10f;
@@ -60,7 +85,7 @@ public class GeneralDetour : ModSystem
 
         float angleOffset = drawinfo.drawPlayer.miscCounter / 300f * MathHelper.TwoPi;
         float anglePerGem = MathHelper.TwoPi / gemCount;
-        Vector2 centerPos = new Vector2((int) (drawinfo.Position.X - Main.screenPosition.X + drawinfo.drawPlayer.width * 0.5f), (int) (drawinfo.Position.Y - Main.screenPosition.Y + drawinfo.drawPlayer.height - 80f));
+        Vector2 centerPos = new Vector2((int)(drawinfo.Position.X - Main.screenPosition.X + drawinfo.drawPlayer.width * 0.5f), (int)(drawinfo.Position.Y - Main.screenPosition.Y + drawinfo.drawPlayer.height - 80f));
         Color gemColor = new Color(250, 250, 250, Main.mouseTextColor / 2);
         float gemScale = (Main.mouseTextColor / 1000f + 0.8f) * orbitScale;
         float skipped = 0f;
@@ -101,12 +126,12 @@ public class GeneralDetour : ModSystem
             {
                 self.gem = type - 1522;
                 self.ownedLargeGems[self.gem] = true;
-            } 
-            else if (type == _giantRoseQuartzType)
+            }
+            else if (type == _largeRoseQuartzType)
             {
                 self.gem = 7;
                 self.ownedLargeGems[7] = true;
-            } 
+            }
             else if (type == ItemID.LargeAmber)
             {
                 self.gem = 6;

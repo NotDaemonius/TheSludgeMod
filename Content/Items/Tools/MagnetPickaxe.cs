@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -6,6 +7,10 @@ namespace TheSludgeMod.Content.Items.Tools;
 
 public class MagnetPickaxe : ModItem
 {
+    private const float PullRadius = 400f;
+    private const float MaxPullSpeed = 16f;
+    private const float PullAccel = 1.5f;
+
     public override void SetDefaults()
     {
         Item.damage = 4;
@@ -18,7 +23,7 @@ public class MagnetPickaxe : ModItem
         Item.rare = ItemRarityID.Orange;
         Item.UseSound = SoundID.Item1;
         Item.autoReuse = true;
-        Item.pick = 115; 
+        Item.pick = 115;
         Item.attackSpeedOnlyAffectsWeaponAnimation = true;
         Item.useTurn = true;
     }
@@ -27,32 +32,27 @@ public class MagnetPickaxe : ModItem
     {
         foreach (WorldItem item in Main.ActiveItems)
         {
-            if (item.grabDelayTime/* tModPorter Suggestion: Also consider checking/setting grabDelayPlayer */ == 0 && item.playerIndexTheItemIsReservedFor == player.whoAmI && (player.Center - item.Center).Length() < 400)
-            {
-                item.beingGrabbed = true;
+            if (item.grabDelayTime != 0)
+                continue;
 
-                if (player.Center.X > item.Center.X)
-                {
-                    if (item.velocity.X < 90f + player.velocity.X) item.velocity.X += 9f;
-                    if (item.velocity.X < 0f) item.velocity.X += 9f * 0.75f;
-                }
-                else
-                {
-                    if (item.velocity.X > -90f + player.velocity.X) item.velocity.X -= 9f;
-                    if (item.velocity.X > 0f) item.velocity.X -= 9f * 0.75f;
-                }
+            bool isAvailableToPlayer = item.playerIndexTheItemIsReservedFor is 255 || item.playerIndexTheItemIsReservedFor == player.whoAmI;
+            if (!isAvailableToPlayer)
+                continue;
 
-                if (player.Center.Y > item.Center.Y)
-                {
-                    if (item.velocity.Y < 90f) item.velocity.Y += 9f;
-                    if (item.velocity.Y < 0f) item.velocity.Y += 9f * 0.75f;
-                }
-                else
-                {
-                    if (item.velocity.Y > -90f) item.velocity.Y -= 9f;
-                    if (item.velocity.Y > 0f) item.velocity.Y -= 9f * 0.75f;
-                }
-            }
+            Vector2 toPlayer = player.Center - item.Center;
+            float distance = toPlayer.Length();
+            if (distance >= PullRadius || distance <= 1f)
+                continue;
+
+            item.beingGrabbed = true;
+
+            Vector2 desiredVelocity = toPlayer.SafeNormalize(Vector2.Zero) * MaxPullSpeed + player.velocity * 0.5f;
+            item.velocity = Vector2.Lerp(item.velocity, desiredVelocity, 0.15f);
+
+            // Clamp step acceleration so it doesn't spike on frame 1
+            Vector2 delta = item.velocity - desiredVelocity;
+            if (delta.Length() > PullAccel)
+                item.velocity = desiredVelocity + Vector2.Normalize(delta) * PullAccel;
         }
     }
 }

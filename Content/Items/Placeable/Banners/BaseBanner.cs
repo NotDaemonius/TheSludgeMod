@@ -9,7 +9,6 @@ namespace TheSludgeMod.Content.Items.Placeable.Banners;
 
 public abstract class BaseBanner : ModItem
 {
-
     public virtual int BannerTileID => ModContent.TileType<MonsterBanner>();
     public virtual int BannerTileStyle => 0;
     public virtual int BannerKillRequirement => ItemID.Sets.DefaultKillsForBannerNeeded;
@@ -18,7 +17,12 @@ public abstract class BaseBanner : ModItem
     public virtual LocalizedText NPCName => NPCLoader.GetNPC(BonusNPCID).DisplayName;
     public override LocalizedText DisplayName => base.DisplayName.WithFormatArgs(NPCName.ToString());
     public override LocalizedText Tooltip => FurnitureCommon.GetText($"{LocalizationCategory}.FormattedBannerTooltip").WithFormatArgs(NPCName.ToString());
-    public override void SetStaticDefaults() => ItemID.Sets.KillsToBanner[Type] = BannerKillRequirement;
+
+    public override void SetStaticDefaults()
+    {
+        ItemID.Sets.KillsToBanner[Type] = BannerKillRequirement;
+        ItemID.Sets.BannerStrength[Type] = new ItemID.BannerEffect(1f);
+    }
 
     public override void SetDefaults()
     {

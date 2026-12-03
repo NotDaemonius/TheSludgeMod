@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+﻿/*using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
@@ -8,7 +8,7 @@ using Terraria.ModLoader;
 
 namespace TheSludgeMod.Content.Projectiles.Weapons;
 
-public class RopeWhipProjectile : ModProjectile
+public class VineRopeWhipProjectile : ModProjectile
 {
     public override void SetStaticDefaults() => ProjectileID.Sets.IsAWhip[Type] = true;
 
@@ -49,7 +49,7 @@ public class RopeWhipProjectile : ModProjectile
         }
     }
 
-    public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
+    public override bool PreDraw(Player player, ref Color lightColor)
     {
         List<Vector2> list = new List<Vector2>();
         Projectile.FillWhipControlPoints(Projectile, list);
@@ -98,4 +98,4 @@ public class RopeWhipProjectile : ModProjectile
 
         return false;
     }
-}
+}*/

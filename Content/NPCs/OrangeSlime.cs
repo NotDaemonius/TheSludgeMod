@@ -6,6 +6,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using TheSludgeMod.Content.Items.Placeable.Banners;
 
 namespace TheSludgeMod.Content.NPCs;
 
@@ -40,6 +41,9 @@ public class OrangeSlime : ModNPC
 
         NPC.HitSound = SoundID.NPCHit1;
         NPC.DeathSound = SoundID.NPCDeath1;
+
+        Banner = Type;
+        BannerItem = ModContent.ItemType<OrangeSlimeBanner>();
     }
 
     public override void AI()

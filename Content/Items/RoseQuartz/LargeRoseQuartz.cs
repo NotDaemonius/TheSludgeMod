@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 
 namespace TheSludgeMod.Content.Items.RoseQuartz;
 
-public class GiantRoseQuartz : ModItem
+public class LargeRoseQuartz : ModItem
 {
     public override void SetDefaults() => Item.CloneDefaults(ItemID.LargeSapphire);
 

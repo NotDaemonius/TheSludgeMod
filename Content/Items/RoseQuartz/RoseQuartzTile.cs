@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -21,7 +22,7 @@ public class RoseQuartzTile : ModTile
         DustType = DustID.Ice_Pink;
         AddMapEntry(gemColor, CreateMapEntryName());
     }
-
+    public override IEnumerable<Item> GetItemDrops(int i, int j) => new List<Item>() { new Item(ModContent.ItemType<RoseQuartz>()) };
     public override bool CanPlace(int i, int j)
     {
         if (WorldGen.SolidTile(i - 1, j, noDoors: true) || WorldGen.SolidTile(i + 1, j, noDoors: true) || WorldGen.SolidTile(i, j - 1) || WorldGen.SolidTile(i, j + 1)) return true;

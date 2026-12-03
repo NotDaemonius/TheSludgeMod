@@ -20,8 +20,7 @@ public class BrainOfPerplexityPlayer : ModPlayer
     public override bool FreeDodge(Player.HurtInfo info)
     {
         if (!hasBrainOfPerplexity || Player.HasBuff(ModContent.BuffType<PerplexityBuff>())) return false;
-        float dodgeChance = MathHelper.Lerp(0.1f, 2f / 5f, MathF.Min(info.Damage / 500, 1));
-        dodgeChance = 0;
+        float dodgeChance = MathHelper.Lerp(0.1f, 2f / 5f, MathF.Min(info.Damage / 500f, 1f));
         if (Main.rand.NextFloat() >= dodgeChance) return false;
         JustDodged = true;
         Player.AddBuff(ModContent.BuffType<PerplexityBuff>(), BuffDuration);

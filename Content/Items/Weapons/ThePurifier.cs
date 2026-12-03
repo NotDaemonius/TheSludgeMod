@@ -24,6 +24,7 @@ public class ThePurifier : ModItem
         Item.autoReuse = true;
         Item.shoot = ModContent.ProjectileType<ThePurifierProjectile>();
         Item.shootSpeed = 12f;
+        Item.useAmmo = AmmoID.Bullet;
         Item.crit = 20;
     }
 
@@ -39,6 +40,9 @@ public class ThePurifier : ModItem
 
     public override bool CanConsumeAmmo(Item ammo, Player player) => Main.rand.NextFloat() >= 0.66f;
 
-    public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback) =>
+    public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+    {
+        type = ModContent.ProjectileType<ThePurifierProjectile>();
         position = HelperFunctions.AdjustMuzzleOffset(player, ref position, velocity, 28f);
+    }
 }
