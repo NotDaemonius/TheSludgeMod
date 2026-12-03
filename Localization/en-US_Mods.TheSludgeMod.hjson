@@ -1881,6 +1881,8 @@ NPCs: {
 	TheMainframe.DisplayName: The Mainframe
 	TheMainframeHand.DisplayName: The Mainframe Hand
 	OrangeSlime.DisplayName: Orange Slime
+	TheStalker.DisplayName: The Stalker
+	Stalker.DisplayName: Stalker
 }
 
 Bestiary: {

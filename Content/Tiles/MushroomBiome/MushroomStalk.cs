@@ -14,6 +14,7 @@ public class MushroomStalk : ModTile
         Main.tileNoFail[Type] = true;
         Main.tileFrameImportant[Type] = true; // CRITICAL — without this frames aren't saved or synced
         Main.tileBlockLight[Type] = false;
+        TileID.Sets.PreventsTileHammeringIfOnTopOfIt[Type] = true;
         AddMapEntry(new Color(237, 160, 69));
         TileID.Sets.IsATreeTrunk[Type] = true;
         Main.tileAxe[Type] = true;
@@ -29,6 +30,7 @@ public class MushroomStalk : ModTile
     {
         width = 16;
         height = 16;
+        offsetY = 2;
     }
 
     public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)

@@ -23,7 +23,7 @@ public class MushroomTip : ModTile
         // Draw width matches whichever cap variant is selected
         width = 108;
         height = 78;
-        offsetY = -62; // lift the cap up above the stalk
+        offsetY = -60; // lift the cap up above the stalk
 
     }
 
