@@ -1,4 +1,5 @@
 ﻿using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace TheSludgeMod.Common.Players
@@ -16,7 +17,7 @@ namespace TheSludgeMod.Common.Players
         {
             offsetApplied = false;
 
-            if (hasDodgyBuilder && Player.controlUseItem && (Player.HeldItem.createTile >= 0 || Player.HeldItem.pick > 0) && !Player.HeldItem.IsAir)
+            if (hasDodgyBuilder && Player.controlUseItem && (Player.HeldItem.createTile >= TileID.Dirt || Player.HeldItem.pick > 0) && !Player.HeldItem.IsAir)
             {
                 originalTileTargetX = Player.tileTargetX;
                 originalTileTargetY = Player.tileTargetY;

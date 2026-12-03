@@ -14,7 +14,7 @@ public class SquareBombProjectile : ModProjectile
         Projectile.width = 22;
         Projectile.height = 22;
         Projectile.friendly = true;
-        Projectile.aiStyle = 16;
+        Projectile.aiStyle = ProjAIStyleID.Explosive;
         Projectile.CloneDefaults(ProjectileID.Bomb);
         Projectile.timeLeft = 180;
         Projectile.penetrate = -1;

@@ -27,7 +27,7 @@ public class AcuteTooltip : GlobalItem
     {
         if (item.prefix == ModContent.PrefixType<Acute>())
         {
-            var line = new TooltipLine(Mod, "PrefixArmorPenetration", "+2 armor penetration"){IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true};
+            var line = new TooltipLine(Mod, "PrefixArmorPenetration", "+2 armor penetration"){Color = Terraria.ID.Colors.PrefixGood};
             int researchIndex = tooltips.FindIndex(t => t.Name == "JourneyResearch");
             if (researchIndex != -1) tooltips.Insert(researchIndex, line);
             else tooltips.Add(line);

@@ -422,20 +422,17 @@ namespace TheSludgeMod.Content.Projectiles.Weapons
 			int chainCount = 0;
 			float chainLengthRemainingToDraw = vectorFromProjectileToPlayerArms.Length() + chainSegmentLength / 2f;
 
-			while (chainLengthRemainingToDraw > 0f) 
-			{
-				Color chainDrawColor = Lighting.GetColor((int)chainDrawPosition.X / 16, (int)(chainDrawPosition.Y / 16f));
-				var chainTextureToDraw = chainTexture;
-				if (chainCount >= 4);
-				else if (chainCount >= 2) chainTextureToDraw = chainTextureExtra;
-				else chainTextureToDraw = chainTextureExtra;
-				Main.spriteBatch.Draw(chainTextureToDraw.Value, chainDrawPosition - Main.screenPosition, chainSourceRectangle, chainDrawColor, chainRotation, chainOrigin, 1f, SpriteEffects.None, 0f);
-				chainDrawPosition += unitVectorFromProjectileToPlayerArms * chainSegmentLength;
-				chainCount++;
-				chainLengthRemainingToDraw -= chainSegmentLength;
-			}
+            while (chainLengthRemainingToDraw > 0f)
+            {
+                Color chainDrawColor = Lighting.GetColor((int)chainDrawPosition.X / 16, (int)(chainDrawPosition.Y / 16f));
+                var chainTextureToDraw = chainCount < 4 ? chainTextureExtra : chainTexture;
+                Main.spriteBatch.Draw(chainTextureToDraw.Value, chainDrawPosition - Main.screenPosition, chainSourceRectangle, chainDrawColor, chainRotation, chainOrigin, 1f, SpriteEffects.None, 0f);
+                chainDrawPosition += unitVectorFromProjectileToPlayerArms * chainSegmentLength;
+                chainCount++;
+                chainLengthRemainingToDraw -= chainSegmentLength;
+            }
 
-			if (CurrentAIState == AIState.LaunchingForward) 
+            if (CurrentAIState == AIState.LaunchingForward) 
 			{
 				Texture2D projectileTexture = TextureAssets.Projectile[Type].Value;
 				Vector2 drawOrigin = new Vector2(projectileTexture.Width * 0.5f, Projectile.height * 0.5f);

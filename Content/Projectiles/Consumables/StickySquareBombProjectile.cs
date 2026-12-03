@@ -16,7 +16,7 @@ public class StickySquareBombProjectile : ModProjectile
         Projectile.height = 22;
         Projectile.friendly = true;
         Projectile.CloneDefaults(ProjectileID.Bomb);
-        Projectile.aiStyle = 16;
+        Projectile.aiStyle = ProjAIStyleID.Explosive;
         Projectile.timeLeft = 180;
         Projectile.penetrate = -1;
         Projectile.tileCollide = true;

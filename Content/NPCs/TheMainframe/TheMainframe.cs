@@ -171,7 +171,7 @@ namespace TheSludgeMod.Content.NPCs.TheMainframe
             NPC.HitSound = SoundID.NPCHit4;
             NPC.DeathSound = SoundID.NPCDeath1;
 
-            NPC.SpawnWithHigherTime(30)/* tModPorter Note: Removed. No longer used. */;
+            NPC.timeLeft = NPC.activeTime * 30;
 
             if (!Main.dedServ) Music = MusicLoader.GetMusicSlot(Mod, "Assets/Music/TheMainframeTheme");
         }

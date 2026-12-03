@@ -24,14 +24,14 @@ public class PerfectTooltip : GlobalItem
     {
         _cachedTooltipLines = new List<TooltipLine>
         {
-            new TooltipLine(Mod, "PerfixMaxLife",      "+10 max life")          { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
-            new TooltipLine(Mod, "PrefixMaxMana",      "+10 max mana")          { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
-            new TooltipLine(Mod, "PrefixDamage",       "+1% damage")            { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
-            new TooltipLine(Mod, "PrefixMeleeSpeed",   "+1% melee speed")       { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
-            new TooltipLine(Mod, "PrefixCritChance",   "+1% crit chance")       { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
-            new TooltipLine(Mod, "PrefixMoveSpeed",    "+1% movement speed")    { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
-            new TooltipLine(Mod, "PrefixDefense",      "+1 defense")            { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
-            new TooltipLine(Mod, "PrefixArmorPen",     "+2 armor penetration")  { IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true },
+            new TooltipLine(Mod, "PerfixMaxLife",      "+10 max life")          { Color = Terraria.ID.Colors.PrefixGood },
+            new TooltipLine(Mod, "PrefixMaxMana",      "+10 max mana")          { Color = Terraria.ID.Colors.PrefixGood },
+            new TooltipLine(Mod, "PrefixDamage",       "+1% damage")            { Color = Terraria.ID.Colors.PrefixGood },
+            new TooltipLine(Mod, "PrefixMeleeSpeed",   "+1% melee speed")       { Color = Terraria.ID.Colors.PrefixGood },
+            new TooltipLine(Mod, "PrefixCritChance",   "+1% crit chance")       { Color = Terraria.ID.Colors.PrefixGood },
+            new TooltipLine(Mod, "PrefixMoveSpeed",    "+1% movement speed")    { Color = Terraria.ID.Colors.PrefixGood },
+            new TooltipLine(Mod, "PrefixDefense",      "+1 defense")            { Color = Terraria.ID.Colors.PrefixGood },
+            new TooltipLine(Mod, "PrefixArmorPen",     "+2 armor penetration")  { Color = Terraria.ID.Colors.PrefixGood },
         };
     }
 

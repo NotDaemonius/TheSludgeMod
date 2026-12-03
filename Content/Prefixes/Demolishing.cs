@@ -27,7 +27,7 @@ public class DemolishingTooltip : GlobalItem
     {
         if (item.prefix == ModContent.PrefixType<Demolishing>())
         {
-            var line = new TooltipLine(Mod, "PrefixArmorPenetration", "+8 armor penetration") {IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true};
+            var line = new TooltipLine(Mod, "PrefixArmorPenetration", "+8 armor penetration") {Color = Terraria.ID.Colors.PrefixGood};
             int researchIndex = tooltips.FindIndex(t => t.Name == "JourneyResearch");
             if (researchIndex != -1) tooltips.Insert(researchIndex, line);
             else tooltips.Add(line);

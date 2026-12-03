@@ -13,7 +13,7 @@ public class GungnirBullet : ModProjectile
     {
         Projectile.width = 14;
         Projectile.height = 14;
-        Projectile.aiStyle = 1;
+        Projectile.aiStyle = ProjAIStyleID.Arrow;
         Projectile.friendly = true;
         Projectile.DamageType = DamageClass.Ranged;
         Projectile.penetrate = -1;

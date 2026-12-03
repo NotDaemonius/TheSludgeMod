@@ -89,7 +89,7 @@ public class GeneralDetour : ModSystem
         {
             ref Item item = ref self.inventory[slot];
 
-            if (item.type == 0 || item.stack == 0)
+            if (item.type == ItemID.None || item.stack == 0)
             {
                 item.TurnToAir();
                 continue;

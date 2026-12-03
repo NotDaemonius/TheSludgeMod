@@ -16,7 +16,7 @@ public class TheMainframeLaser : ModProjectile
         Projectile.CloneDefaults(ProjectileID.EyeLaser);
         Projectile.width = 4;
         Projectile.height = 4;
-        Projectile.aiStyle = 1;
+        Projectile.aiStyle = ProjAIStyleID.Arrow;
         AIType = ProjectileID.EyeLaser;
         Projectile.light = 0f;
     }

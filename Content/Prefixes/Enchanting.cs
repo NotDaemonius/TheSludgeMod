@@ -27,7 +27,7 @@ public class EnchantingTooltip : GlobalItem
     {
         if (item.prefix == ModContent.PrefixType<Enchanting>())
         {
-            var line = new TooltipLine(Mod, "PrefixMaxMana", "+40 max mana") {IsModifier/* tModPorter Note: Removed. Set Color = Terraria.ID.Colors.PrefixGood instead */ = true};
+            var line = new TooltipLine(Mod, "PrefixMaxMana", "+40 max mana") {Color = Terraria.ID.Colors.PrefixGood};
             int researchIndex = tooltips.FindIndex(t => t.Name == "JourneyResearch");
             if (researchIndex != -1) tooltips.Insert(researchIndex, line);
             else tooltips.Add(line);

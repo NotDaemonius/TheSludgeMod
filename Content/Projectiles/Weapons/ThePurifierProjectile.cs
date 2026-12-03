@@ -28,7 +28,7 @@ public class ThePurifierProjectile : ModProjectile
         timer += 1;
         for (int i = 0; i < 3; i++)
         {
-            int agg = Dust.NewDust(Projectile.Center, 4, 4, 6, Main.rand.Next(-4, 4), Main.rand.Next(-4, 4), 0, default, 2);
+            int agg = Dust.NewDust(Projectile.Center, 4, 4, DustID.Torch, Main.rand.Next(-4, 4), Main.rand.Next(-4, 4), 0, default, 2);
             Main.dust[agg].noGravity = true;
         }
 
@@ -58,7 +58,7 @@ public class ThePurifierProjectile : ModProjectile
     {
         for (int i = 0; i < 10; i++)
         {
-            int agg = Dust.NewDust(Projectile.Center, 10, 10, 6, Main.rand.Next(-4, 4), Main.rand.Next(-4, 4), 0, default, 2);
+            int agg = Dust.NewDust(Projectile.Center, 10, 10, DustID.Torch, Main.rand.Next(-4, 4), Main.rand.Next(-4, 4), 0, default, 2);
         }
     }
 }
