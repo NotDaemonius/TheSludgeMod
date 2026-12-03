@@ -18,7 +18,8 @@ public class OsmiumChainsawProj : ModProjectile
         Projectile.DamageType = DamageClass.Melee;
         Projectile.ownerHitCheck = true;
         Projectile.aiStyle = ProjAIStyleID.Drill;
-        Projectile.hide = true;
+		Projectile.usesOwnerLight = true;
+		Projectile.drawLayer = ProjectileDrawLayerID.HeldProj;
     }
 
     public override void ModifyDamageHitbox(ref Rectangle hitbox)

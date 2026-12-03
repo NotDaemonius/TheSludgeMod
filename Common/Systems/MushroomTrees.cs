@@ -1,5 +1,5 @@
-﻿using System.Collections.Generic;
-using System.Drawing;
+﻿using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent.Generation;
 using Terraria.ID;
@@ -12,7 +12,7 @@ namespace TheSludgeMod.Common.Systems;
 
 public class MushroomTrees : ModSystem
 {
-    private List<List<int>> stalkGrowShit = new List<List<int>>
+    private readonly List<List<int>> disallowedStalkIndices = new List<List<int>>
     {
         new List<int> { 0, 3, 4, 13, 14, 16, 17, 18, 19, 20 },
         new List<int> { 1, 5, 7, 13, 14, 15, 17, 18, 20, 21, 23, 24 },
@@ -41,7 +41,7 @@ public class MushroomTrees : ModSystem
         new List<int> { 24, 1, 2, 6, 7, 12, 15, 16, 17, 19, 21, 22 },
     };
 
-    private List<List<int>> tippyToppy = new List<List<int>>
+    private readonly List<List<int>> disallowedTipIndices = new List<List<int>>
     {
         new List<int> { 0, 1, 2, 4, 7, 9, 12, 14, 15, 16, 17, 19, 22 },
         new List<int> { 17, 18, 24 },
@@ -59,46 +59,77 @@ public class MushroomTrees : ModSystem
 
     private void GenerateMushroomTrees(GenerationProgress progress, GameConfiguration config)
     {
-        int minX = GenVars.CurrentDungeonGenVars.dungeonSide == 1 ? GenVars.CurrentDungeonGenVars.dungeonLocation : 10;
-        int maxX = GenVars.CurrentDungeonGenVars.dungeonSide == 1 ? Main.maxTilesX - 10 : GenVars.CurrentDungeonGenVars.dungeonLocation;
+        var (minX, maxX) = MushroomBiomeGeneration.GetBiomeBounds();
 
-        int trees_placed = 0;
+        int mushroomGrassType = ModContent.TileType<MushroomGrass>();
+        int plantType = ModContent.TileType<RedMushroomPlants>();
+
+        int treesPlaced = 0;
+        int maxTrees = WorldGen.genRand.Next(18, 28);
         int topY = (int)(Main.worldSurface * 0.35);
-        for (int i = 0; i < 100 ; i++)
-        {
-            if (trees_placed >= 10) { break; }
 
-            int ranX = WorldGen._genRand.Next(minX, maxX);
+        bool TryPlaceTreeAt(int x, int minDistance)
+        {
+            if (x < minX || x >= maxX) return false;
+
             for (int y = topY; y < Main.maxTilesY; y++)
             {
-                Tile tile = Main.tile[ranX, y];
+                Tile tile = Main.tile[x, y];
                 if (tile.HasTile)
                 {
-                    if (tile.TileType == ModContent.TileType<MushroomGrass>() && Main.tile[ranX, y - 1].LiquidAmount == 0 && Main.tile[ranX - 1, y - 1].HasTile == false && Main.tile[ranX + 1, y - 1].HasTile == false &&
-                        Main.tile[ranX - 1, y ].HasTile && Main.tile[ranX + 1, y].HasTile)
+                    if (tile.TileType == mushroomGrassType &&
+                        !HasAnyLiquid(x, y - 1) &&
+                        IsBaseAreaDry(x, y - 1))
                     {
-                        tile.Slope = SlopeType.Solid;
-                        tile.IsHalfBlock = false;
-                        GrowMyShroom(ranX, y - 1);
-                        trees_placed++;
+                        if (GrowMyShroom(x, y - 1, minDistance))
+                        {
+                            tile.Slope = SlopeType.Solid;
+                            tile.IsHalfBlock = false;
+                            return true;
+                        }
                     }
                     break;
                 }
             }
+            return false;
         }
 
-        for (int i = 0; i < 300; i++)
+        for (int i = 0; i < 4000 && treesPlaced < maxTrees; i++)
         {
-            int ranX = WorldGen._genRand.Next(minX, maxX);
+            int ranX = WorldGen.genRand.Next(minX, maxX);
+            if (TryPlaceTreeAt(ranX, 3))
+            {
+                treesPlaced++;
+
+                // 50% chance to form a small natural cluster of 1-2 companion trees nearby
+                if (WorldGen.genRand.NextBool(2))
+                {
+                    int companions = WorldGen.genRand.Next(1, 3);
+                    for (int c = 0; c < companions && treesPlaced < maxTrees; c++)
+                    {
+                        int offset = WorldGen.genRand.Next(4, 13) * (WorldGen.genRand.NextBool() ? 1 : -1);
+                        if (TryPlaceTreeAt(ranX + offset, 3))
+                            treesPlaced++;
+                    }
+                }
+            }
+        }
+
+        for (int i = 0; i < 450; i++)
+        {
+            int ranX = WorldGen.genRand.Next(minX, maxX);
             for (int y = topY; y < Main.maxTilesY; y++)
             {
                 Tile tile = Main.tile[ranX, y];
                 if (tile.HasTile)
                 {
-                    if (tile.TileType == ModContent.TileType<MushroomGrass>() && Main.tile[ranX, y - 1].LiquidAmount == 0 && tile.Slope == SlopeType.Solid && !tile.IsHalfBlock)
+                    if (tile.TileType == mushroomGrassType &&
+                        !HasAnyLiquid(ranX, y - 1) &&
+                        !Main.tile[ranX, y - 1].HasTile &&
+                        tile.Slope == SlopeType.Solid && !tile.IsHalfBlock)
                     {
                         Tile up = Main.tile[ranX, y - 1];
-                        up.TileType = (ushort)ModContent.TileType<RedMushroomPlants>();
+                        up.TileType = (ushort)plantType;
                         up.HasTile = true;
                         up.TileFrameY = 0;
 
@@ -115,28 +146,70 @@ public class MushroomTrees : ModSystem
         }
     }
 
-    private int getCostume(int previous)
+    private static bool HasAnyLiquid(int x, int y)
     {
-        if (previous == -1)
-        {
-            return 0;
-        }
+        if (!WorldGen.InWorld(x, y))
+            return true;
 
-        int chosenIndex = WorldGen.genRand.Next(1, 25);
-        if (stalkGrowShit[previous].Contains(chosenIndex))
-        {
-            return getCostume(previous);
-        }
-
-        return chosenIndex;
+        return Main.tile[x, y].LiquidAmount > 0;
     }
 
-    private int getTreeTop(int previous)
+    private static bool IsBaseAreaDry(int baseX, int baseY)
+    {
+        for (int dx = -2; dx <= 2; dx++)
+        {
+            for (int dy = -2; dy <= 0; dy++)
+            {
+                if (HasAnyLiquid(baseX + dx, baseY + dy))
+                    return false;
+            }
+        }
+        return true;
+    }
+
+    private static bool IsTreeColumnAndTipDry(int baseX, int baseY, int height, int tipWidthTiles = 6)
+    {
+        for (int i = 0; i <= height; i++)
+        {
+            if (HasAnyLiquid(baseX, baseY - i))
+                return false;
+        }
+
+        int halfTip = tipWidthTiles / 2;
+        int topY = baseY - height;
+        for (int dx = -halfTip; dx <= halfTip; dx++)
+        {
+            if (HasAnyLiquid(baseX + dx, topY))
+                return false;
+        }
+
+        return true;
+    }
+
+    private int GetStalkStyle(int previous)
+    {
+        if (previous == -1)
+            return 0;
+
+        List<int> candidates = new List<int>();
+        for (int i = 1; i < 25; i++)
+        {
+            if (!disallowedStalkIndices[previous].Contains(i))
+                candidates.Add(i);
+        }
+
+        if (candidates.Count == 0)
+            return 0;
+
+        return candidates[WorldGen.genRand.Next(candidates.Count)];
+    }
+
+    private int GetTreeTopStyle(int previous)
     {
         List<int> validTips = new List<int>();
-        for (int i = 0; i < tippyToppy.Count; i++)
+        for (int i = 0; i < disallowedTipIndices.Count; i++)
         {
-            if (!tippyToppy[i].Contains(previous))
+            if (!disallowedTipIndices[i].Contains(previous))
                 validTips.Add(i);
         }
 
@@ -146,16 +219,34 @@ public class MushroomTrees : ModSystem
         return validTips[WorldGen.genRand.Next(validTips.Count)];
     }
 
-    public bool GrowMyShroom(int x, int y)
+    public bool GrowMyShroom(int x, int y, int minHorizontalDistance = 3)
     {
         int stalkType = ModContent.TileType<MushroomStalk>();
         int tipType = ModContent.TileType<MushroomTip>();
+
+        for (int dx = -minHorizontalDistance; dx <= minHorizontalDistance; dx++)
+        {
+            for (int dy = -12; dy <= 12; dy++)
+            {
+                int checkX = x + dx;
+                int checkY = y + dy;
+                if (!WorldGen.InWorld(checkX, checkY)) continue;
+
+                Tile checkTile = Main.tile[checkX, checkY];
+                if (checkTile.HasTile && checkTile.TileType == stalkType)
+                    return false;
+            }
+        }
+
         int treeHeight = WorldGen.genRand.Next(4, 12);
+
+        if (!IsTreeColumnAndTipDry(x, y, treeHeight))
+            return false;
 
         int previous = -1;
         for (int i = 0; i < treeHeight; i++)
         {
-            int chosenIndex = getCostume(previous);
+            int chosenIndex = GetStalkStyle(previous);
 
             Tile stalk = Main.tile[x, y - i];
             stalk.HasTile = true;
@@ -166,15 +257,13 @@ public class MushroomTrees : ModSystem
             previous = chosenIndex;
         }
 
-
-
         // tip
         if (previous == 17)
         {
             return true;
         }
 
-        int chosenTip = getTreeTop(previous);
+        int chosenTip = GetTreeTopStyle(previous);
         if (chosenTip == -1)
             return true;
 

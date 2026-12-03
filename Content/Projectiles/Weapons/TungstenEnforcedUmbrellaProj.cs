@@ -11,6 +11,8 @@ public class TungstenEnforcedUmbrellaProj : ModProjectile
     {
         Projectile.Size = new Vector2(44);
         Projectile.aiStyle = ProjAIStyleID.ShortSword;
+		Projectile.usesOwnerLight = true;
+		Projectile.drawLayer = ProjectileDrawLayerID.HeldProj;
         Projectile.friendly = true;
         Projectile.penetrate = -1;
         Projectile.tileCollide = false;
@@ -19,7 +21,6 @@ public class TungstenEnforcedUmbrellaProj : ModProjectile
         Projectile.ownerHitCheck = true;
         Projectile.extraUpdates = 1;
         Projectile.timeLeft = 360;
-        Projectile.hide = true;
     }
 
     public override void AI() => SetVisualOffsets();
