@@ -205,8 +205,8 @@ Items: {
 		Tooltip: Specializes in killing zombies
 	}
 
-	SlimeHoardStaff: {
-		DisplayName: Slime Hoard Staff
+	SlimeHordeStaff: {
+		DisplayName: Slime Horde Staff
 		Tooltip: Summons 4 slimes for the price of one!
 	}
 
@@ -1668,6 +1668,8 @@ Items: {
 		DisplayName: Shadewood Crystal
 		Tooltip: Summons a leaf crystal to shoot at nearby enemies
 	}
+
+	StalkerBanner.DisplayName: Stalker Banner
 }
 
 Projectiles: {
@@ -1683,7 +1685,7 @@ Projectiles: {
 	StickySquareBombProjectile.DisplayName: Sticky Square Bomb Projectile
 	CassetteProj.DisplayName: Cassette Projectile
 	Pea.DisplayName: Pea
-	SlimeHoardProjectile.DisplayName: Slime Hoard Projectile
+	SlimeHordeProjectile.DisplayName: Slime Horde Projectile
 	TheRulebookProj.DisplayName: The Rulebook Projectile
 	CoolSwordSwingProj.DisplayName: Cool Sword Swing Proj
 	BasherSwing.DisplayName: Basher Swing
@@ -1778,8 +1780,8 @@ WorldGen: {
 }
 
 Buffs: {
-	SlimeHoardBuff: {
-		DisplayName: Slime Hoard
+	SlimeHordeBuff: {
+		DisplayName: Slime Horde
 		Description: 4 slimes for the price of one!
 	}
 

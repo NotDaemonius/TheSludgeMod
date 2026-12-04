@@ -7,7 +7,7 @@ using TheSludgeMod.Content.Projectiles.Weapons;
 
 namespace TheSludgeMod.Content.Items.Weapons;
 
-public class SlimeHoardStaff : ModItem
+public class SlimeHordeStaff : ModItem
 {
     public override void SetDefaults()
     {
@@ -21,9 +21,9 @@ public class SlimeHoardStaff : ModItem
         Item.UseSound = SoundID.Item44;
         Item.damage = 32;
         Item.knockBack = 1f;
-        Item.shoot = ModContent.ProjectileType<SlimeHoardProjectile>();
+        Item.shoot = ModContent.ProjectileType<SlimeHordeProjectile>();
         Item.shootSpeed = 10f;
-        Item.buffType = ModContent.BuffType<Buffs.SlimeHoardBuff>();
+        Item.buffType = ModContent.BuffType<Buffs.SlimeHordeBuff>();
     }
 
     public override void AddRecipes() //ADD CAUSTIC SLIME TO RECIPE WHEN ADDED (DUNGEON SLIME DROP)

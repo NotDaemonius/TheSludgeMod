@@ -14,12 +14,12 @@ public class Laserstorm : ModItem
 
     public override void SetDefaults()
     {
-        Item.damage = 41;
+        Item.damage = 32;
         Item.DamageType = DamageClass.Magic;
         Item.mana = 2;
         Item.crit = 12;
-        Item.useTime = 4;
-        Item.useAnimation = 4;
+        Item.useTime = 2;
+        Item.useAnimation = 2;
         Item.useStyle = ItemUseStyleID.Shoot;
         Item.noMelee = true;
         Item.knockBack = 1.5f;

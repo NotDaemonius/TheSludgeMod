@@ -4,7 +4,7 @@ using TheSludgeMod.Content.Projectiles.Weapons;
 
 namespace TheSludgeMod.Content.Buffs;
 
-public class SlimeHoardBuff : ModBuff
+public class SlimeHordeBuff : ModBuff
 {
     public override void SetStaticDefaults()
     {
@@ -21,7 +21,7 @@ public class SlimeHoardBuff : ModBuff
         {
             Projectile p = Main.projectile[i];
 
-            if (p.active && p.owner == player.whoAmI && p.type == ModContent.ProjectileType<SlimeHoardProjectile>())
+            if (p.active && p.owner == player.whoAmI && p.type == ModContent.ProjectileType<SlimeHordeProjectile>())
             {
                 anyAlive = true;
                 break;

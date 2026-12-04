@@ -45,7 +45,10 @@ public class LeadPaintProj : ModProjectile
         SoundEngine.PlaySound(SoundID.Item50, Projectile.position);
         SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
     }
-
+    public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+    {
+        target.AddBuff(BuffID.Poisoned, 120);
+    }
     private void SpawnPuddles()
     {
         int count = Main.rand.Next(20, 31);

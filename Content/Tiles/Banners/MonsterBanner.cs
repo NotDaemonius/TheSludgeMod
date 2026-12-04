@@ -64,6 +64,9 @@ public class MonsterBanner : ModTile
             case 0:
                 npc = NPCType<OrangeSlime>();
                 break;
+            case 1:
+                npc = NPCType<Stalker>();
+                break;
             default:
                 break;
         }

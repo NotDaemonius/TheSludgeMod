@@ -8,7 +8,7 @@ using Terraria.ModLoader;
 
 namespace TheSludgeMod.Content.Projectiles.Weapons
 {
-    public class SlimeHoardProjectile : ModProjectile
+    public class SlimeHordeProjectile : ModProjectile
     {
         Color color = Color.AliceBlue;
 
@@ -53,7 +53,7 @@ namespace TheSludgeMod.Content.Projectiles.Weapons
             bool typevar = Projectile.ai[0] == -1f || Projectile.ai[0] == -2f;
             bool pullRight = Projectile.ai[0] == -1f;
             bool pullStop = Projectile.ai[0] == -2f;
-            int buffType = ModContent.BuffType<Buffs.SlimeHoardBuff>();
+            int buffType = ModContent.BuffType<Buffs.SlimeHordeBuff>();
             if (owner.dead) owner.ClearBuff(buffType);
             if (owner.HasBuff(buffType) || typevar) Projectile.timeLeft = 2;
             int offset = 40 * (Projectile.minionPos + 1) * owner.direction;
