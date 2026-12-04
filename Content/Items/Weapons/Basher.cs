@@ -50,7 +50,7 @@ public class Basher : ModItem
         {
             position += Vector2.Normalize(velocity) * 10f;
             Vector2 peturbedSpeed = velocity.RotatedBy(MathHelper.Lerp(-rotation * i, rotation * i, i / (numberProjectiles - 1)) * player.direction);
-            Projectile.NewProjectile(source, position, peturbedSpeed, 967, damage, knockback, player.whoAmI);
+            Projectile.NewProjectile(source, position, peturbedSpeed, ModContent.ProjectileType<BasherProj>(), damage, knockback, player.whoAmI);
         }
         return false;
     }

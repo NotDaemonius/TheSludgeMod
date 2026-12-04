@@ -14,8 +14,6 @@ public class GlaiveProj : ModProjectile
     private const float HomingStrength = 0.8f;
     private const float MinSpeed = 30f;
     private const int TrailLength = 8;
-    private const float TrailMaxAlpha = 0.4f;
-
     private record struct ChainState(int ChainsLeft, int TargetNPC, HashSet<int> HitNPCs);
     private static readonly Dictionary<int, ChainState> State = new();
 
@@ -32,23 +30,6 @@ public class GlaiveProj : ModProjectile
         Projectile.height = 64;
         Projectile.DamageType = DamageClass.Melee;
         Projectile.tileCollide = false;
-    }
-
-    public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
-    {
-        Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
-        Vector2 origin = texture.Size() / 2f;
-
-        for (int i = 1; i < TrailLength; i++)
-        {
-            Vector2 drawPos = Projectile.oldPos[i] + new Vector2(Projectile.width, Projectile.height) / 2f - Main.screenPosition;
-            float progress = 1f - (float) i / TrailLength;
-            float alpha = TrailMaxAlpha * progress;
-            Color color = lightColor * alpha;
-            Main.EntitySpriteDraw(texture, drawPos, null, color, Projectile.oldRot[i], origin, Projectile.scale, SpriteEffects.None, 0);
-        }
-
-        return true;
     }
 
     public override void OnSpawn(Terraria.DataStructures.IEntitySource source) => State[Projectile.whoAmI] = new ChainState(MaxChains, -1, new HashSet<int>());
@@ -68,7 +49,7 @@ public class GlaiveProj : ModProjectile
         Vector2 toTarget = target.Center - Projectile.Center;
         float speed = MathHelper.Max(Projectile.velocity.Length(), MinSpeed);
         Projectile.velocity = Vector2.Lerp(Projectile.velocity, toTarget.SafeNormalize(Vector2.Zero) * speed, HomingStrength);
-        Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
+        Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.PiOver4;
     }
 
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
