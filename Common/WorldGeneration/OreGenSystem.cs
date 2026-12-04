@@ -10,7 +10,7 @@ using TheSludgeMod.Content.Items.Iridium;
 using TheSludgeMod.Content.Items.Nickel;
 using TheSludgeMod.Content.Items.Zinc;
 
-namespace TheSludgeMod.Common.Systems;
+namespace TheSludgeMod.Common.WorldGeneration;
 
 public class OreGenSystem : ModSystem
 {

@@ -7,7 +7,7 @@ using Terraria.IO;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
-namespace TheSludgeMod.Common.Systems;
+namespace TheSludgeMod.Common.WorldGeneration;
 
 public class MudCavesToJungleGrassFix : ModSystem
 {
