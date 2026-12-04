@@ -16,21 +16,15 @@ public class MudCavesToJungleGrassFix : ModSystem
         int idx = tasks.FindIndex(pass => pass.Name == "Mud Caves To Grass");
         if (idx != -1)
         {
-            tasks.Insert(idx + 1, new PassLegacy("Mud Caves To Grass", MudCavesToJungleGrass));
+            tasks.Insert(idx + 1, new PassLegacy("SUCK MY FUCKIING COCK", MudCToJungleGrass));
             tasks.RemoveAt(idx);
         }
     }
 
-    private void MudCavesToJungleGrass(GenerationProgress progress, GameConfiguration config)
+    private void MudCToJungleGrass(GenerationProgress progress, GameConfiguration config)
     {
-        var (mushMinX, mushMaxX) = MushroomBiomeGeneration.GetBiomeBounds();
-        var (dungeonSide, _) = MushroomBiomeGeneration.GetDungeonInfo();
-
-        int minX = dungeonSide == 1 ? 0 : mushMaxX;
-        int maxX = dungeonSide == 1 ? mushMinX : Main.maxTilesX;
-
-        minX = Math.Clamp(minX, 0, Main.maxTilesX - 1);
-        maxX = Math.Clamp(maxX, minX + 1, Main.maxTilesX);
+        int minX = (GenVars.dungeonGenVars?[0].dungeonSide ?? 1) == -1 ? (GenVars.dungeonGenVars?[0].dungeonLocation ?? (Main.maxTilesX / 2)) + 400 : 0;
+        int maxX = (GenVars.dungeonGenVars?[0].dungeonSide ?? 1) == -1 ? Main.maxTilesX : (GenVars.dungeonGenVars?[0].dungeonLocation ?? (Main.maxTilesX / 2)) - 400;
 
         for (int i = minX; i < maxX; i++)
         {
@@ -39,12 +33,11 @@ public class MudCavesToJungleGrassFix : ModSystem
                 if (Main.tile[i, j].HasTile)
                 {
                     WorldGen.grassSpread = 0;
-                    WorldGen.SpreadGrass(i, j, TileID.Mud, TileID.JungleGrass);
+                    WorldGen.SpreadGrass(i, j, 59, 60);
                 }
                 progress.Set(0.2 * ((double)(i * Main.maxTilesY + j) / (double)(Main.maxTilesX * Main.maxTilesY)));
             }
         }
-
         WorldGen.SmallConsecutivesFound = 0;
         WorldGen.SmallConsecutivesEliminated = 0;
         double num = Main.maxTilesX - 20;
@@ -55,6 +48,7 @@ public class MudCavesToJungleGrassFix : ModSystem
             progress.Set(0.2 + num2 * 0.8);
         }
     }
+
 
     private static void ScanTileColumnAndRemoveClumps(int x)
     {

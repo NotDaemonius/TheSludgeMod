@@ -9,7 +9,7 @@ using TheSludgeMod.Content.Items.Bismuth;
 using TheSludgeMod.Content.Items.Osmium;
 using TheSludgeMod.Content.Items.Uranium;
 
-namespace TheSludgeMod.Common.Systems;
+namespace TheSludgeMod.Common.WorldGeneration;
 
 public class ModifyAlterOreSpawns : ModSystem
 {
