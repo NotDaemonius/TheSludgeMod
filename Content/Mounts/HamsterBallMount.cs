@@ -52,7 +52,7 @@ namespace TheSludgeMod.Content.Mounts
             Vector2 drawPos = player.Center - Main.screenPosition;
             drawPos.Y += player.gfxOffY;
             Vector2 origin = new(texture.Width / 2f, texture.Height / 2f);
-            Color lightColor = Lighting.GetColor((int)(player.Center.X / 16f), (int)(player.Center.Y / 16f));
+            Color lightColor = Lighting.GetColor((int)(player.Center.X / 16f), (int)(player.Center.Y / 16f)) * 0.5f;
             DrawData drawData = new(texture, drawPos, null, lightColor, 0f, origin, 1f, SpriteEffects.None, 0);
             drawInfo.DrawDataCache.Add(drawData);
         }

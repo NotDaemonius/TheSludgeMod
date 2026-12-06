@@ -1746,6 +1746,7 @@ Projectiles: {
 	RichMahoganyCrystalProj.DisplayName: Rich Mahogany Crystal Proj
 	ShadewoodCrystalProj.DisplayName: Shadewood Crystal Proj
 	BasherProj.DisplayName: Basher Proj
+	LifeSickleProjOLD.DisplayName: Life Sickle Proj O L D
 }
 
 Tiles: {

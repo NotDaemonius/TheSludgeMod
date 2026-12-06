@@ -1,4 +1,5 @@
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -8,6 +9,8 @@ public class EssenceOfPurity : ModItem
 {
     public override void SetStaticDefaults()
     {
+        Main.RegisterItemAnimation(Type, new DrawAnimationVertical(6, 6));
+        ItemID.Sets.AnimatesAsSoul[Type] = true;
         ItemID.Sets.ItemIconPulse[Type] = true;
         ItemID.Sets.ItemNoGravity[Type] = true;
         Item.ResearchUnlockCount = 25;

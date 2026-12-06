@@ -13,17 +13,19 @@ public class LifeSickle : ModItem
         Item.DamageType = DamageClass.Melee;
         Item.knockBack = 6.5f;
         Item.crit = 8;
-        Item.useTime = 25;
-        Item.useAnimation = 25;
-        Item.useStyle = ItemUseStyleID.Swing;
+        Item.useTime = 20;
+        Item.useAnimation = 20;
+        Item.useStyle = ItemUseStyleID.Shoot;
         Item.UseSound = SoundID.Item71;
-        Item.autoReuse = true;
-        Item.noMelee = true;
-        Item.noUseGraphic = false;
-        Item.shoot = ModContent.ProjectileType<LifeSickleProj>();
-        Item.shootSpeed = 14f;
         Item.value = Item.buyPrice(gold: 25);
         Item.rare = ItemRarityID.Yellow;
+        Item.autoReuse = true;
+        Item.channel = true;
+        Item.noMelee = true;
+        Item.noUseGraphic = true;
+        Item.shoot = ModContent.ProjectileType<LifeSickleProj>();
+        Item.shootSpeed = 1f;
+
     }
 
     public override void AddRecipes()

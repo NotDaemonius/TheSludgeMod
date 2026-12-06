@@ -1,53 +1,75 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace TheSludgeMod.Content.Projectiles.Weapons
+namespace TheSludgeMod.Content.Projectiles.Weapons;
+
+public class LifeSickleProj : ModProjectile
 {
-    public class LifeSickleProj : ModProjectile
+    private float last_angle;
+
+    public override void SetDefaults()
     {
-        public static new Asset<Texture2D> GlowTexture;
+        Projectile.width = 64;
+        Projectile.height = 52;
+        Projectile.friendly = true;
+        Projectile.DamageType = DamageClass.Melee;
+        Projectile.penetrate = -1;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+        Projectile.ownerHitCheck = true;
+    }
 
-        public override void SetDefaults()
+    public override void AI()
+    {
+        Player player = Main.player[Projectile.owner];
+
+        if (player.dead || !player.active || !player.channel)
         {
-            Projectile.CloneDefaults(ProjectileID.DeathSickle);
-            AIType = ProjectileID.DeathSickle;
-            Projectile.light = 0f;
+            Projectile.Kill();
+            return;
         }
 
-        public override bool PreDraw(Player player, ref Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */ => false;
+        player.itemTime = 2;
+        player.itemAnimation = 2;
+        player.direction = (Main.MouseWorld.X > player.Center.X) ? 1 : -1;
 
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        if (Projectile.localAI[1] == 0f)
         {
-            Player owner = Main.player[Projectile.owner];
-            if (owner == null || !owner.active || owner.dead) return;
-            owner.Heal(Main.rand.Next(1, 3));
+            Projectile.localAI[0] = -MathHelper.PiOver2 + MathHelper.PiOver4;
+            Projectile.localAI[1] = 1f;
         }
 
-        public override void PostDraw(Player player, Color lightColor)/* tModPorter Replace 'Main.player[Projectile.owner]' with 'player'. */
+        float spinSpeed = 0.4f;
+        Projectile.localAI[0] += spinSpeed * player.direction;
+        float angleOffset = MathHelper.PiOver4;
+        float orbitRadius = 40f;
+        float orbitAngle = Projectile.localAI[0];
+        player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.rotation - float.Pi);
+        float visualOffset = (player.direction == -1) ? MathHelper.PiOver2 : 0f;
+        Projectile.rotation = orbitAngle + visualOffset;
+        Projectile.spriteDirection = player.direction;
+        Vector2 offset = (orbitAngle - angleOffset).ToRotationVector2() * orbitRadius;
+        Projectile.Center = player.Center + offset;
+        Projectile.ai[0]++;
+        int fireRate = 4;
+
+
+        if (Projectile.ai[0] >= fireRate)
         {
-            GlowTexture ??= ModContent.Request<Texture2D>("TheSludgeMod/Content/Projectiles/Weapons/LifeSickleProjGlowmask");
-            Texture2D texture = GlowTexture.Value;
-            Vector2 origin = texture.Size() / 2f;
-            Vector2 drawOffset = Projectile.Center - Main.screenPosition;
-            Main.EntitySpriteDraw(texture, drawOffset, null, Color.White, Projectile.rotation, origin, Projectile.scale, SpriteEffects.None, 0);
-        }
+            Projectile.ai[0] = 0;
 
-        public override void PostAI() => Lighting.AddLight(Projectile.Center, 1.0f, 0.4f, 0.7f);
-
-        public override void OnKill(int timeLeft)
-        {
-            SoundEngine.PlaySound(SoundID.NPCDeath3);
-
-            for (int i = 0; i < 40; i++)
+            if (Main.myPlayer == Projectile.owner)
             {
-                int dustIndex = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.PinkTorch, Main.rand.NextFloat(-2f, 2f), Main.rand.NextFloat(-3f, -1f), 0, Color.White, Main.rand.NextFloat(1.5f, 2f));
-                Main.dust[dustIndex].noGravity = true;
-                Main.dust[dustIndex].velocity *= 0.5f;
+                Vector2 shootVelocity = (last_angle + Projectile.ai[2]).ToRotationVector2() * 6f;
+                last_angle += MathHelper.PiOver2;
+                if (last_angle >= MathHelper.TwoPi)
+                {
+                    last_angle = 0;
+                    Projectile.ai[2] += 0.25f;
+                }
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.Center, shootVelocity, ProjectileID.CrystalLeafShot, Projectile.damage / 2, Projectile.knockBack * 0.5f, Projectile.owner);
             }
         }
     }
