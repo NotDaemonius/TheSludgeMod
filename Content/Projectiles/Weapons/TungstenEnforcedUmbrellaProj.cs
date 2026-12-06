@@ -9,7 +9,7 @@ public class TungstenEnforcedUmbrellaProj : ModProjectile
 {
     public override void SetDefaults()
     {
-        Projectile.Size = new Vector2(44);
+        Projectile.Size = new Vector2(46, 64);
         Projectile.aiStyle = ProjAIStyleID.ShortSword;
 		Projectile.usesOwnerLight = true;
 		Projectile.drawLayer = ProjectileDrawLayerID.HeldProj;
@@ -27,8 +27,8 @@ public class TungstenEnforcedUmbrellaProj : ModProjectile
 
     private void SetVisualOffsets()
     {
-        const int HalfSpriteWidth = 44 / 2;
-        const int HalfSpriteHeight = 44 / 2;
+        const int HalfSpriteWidth = 46 / 2;
+        const int HalfSpriteHeight = 64 / 2;
         int HalfProjWidth = Projectile.width / 2;
         int HalfProjHeight = Projectile.height / 2;
         DrawOriginOffsetX = 0;

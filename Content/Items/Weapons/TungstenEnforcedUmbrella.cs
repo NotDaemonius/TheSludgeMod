@@ -1,6 +1,7 @@
 ﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using TheSludgeMod.Content.Items.Materials;
 using TheSludgeMod.Content.Projectiles.Weapons;
 
 namespace TheSludgeMod.Content.Items.Weapons;
@@ -24,5 +25,15 @@ public class TungstenEnforcedUmbrella : ModItem
         Item.noMelee = true;
         Item.shoot = ModContent.ProjectileType<TungstenEnforcedUmbrellaProj>();
         Item.shootSpeed = 2.1f;
+    }
+
+    public override void AddRecipes()
+    {
+        Recipe recipe = CreateRecipe();
+        recipe.AddIngredient(ItemID.TungstenBar, 10);
+        recipe.AddIngredient(ItemID.Umbrella);
+
+        recipe.AddTile(TileID.Anvils);
+        recipe.Register();
     }
 }
